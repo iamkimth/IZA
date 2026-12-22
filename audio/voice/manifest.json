@@ -1,0 +1,41 @@
+{
+  "version": "2.5-lily-official",
+  "voice": "Lily (Official IZA Voice)",
+  "language": "en-US",
+  "format": "MP3 44.1kHz Mono (Offline Ready)",
+  "note": "Official IZA Voice Pack (Lily) — all 15 offline MP3 voice feedback clips installed and verified.",
+  "expected_files": [
+    "audio/voice/good.mp3",
+    "audio/voice/great.mp3",
+    "audio/voice/excellent.mp3",
+    "audio/voice/awesome.mp3",
+    "audio/voice/amazing.mp3",
+    "audio/voice/perfect.mp3",
+    "audio/voice/fantastic.mp3",
+    "audio/voice/well_done.mp3",
+    "audio/voice/wow.mp3",
+    "audio/voice/oops.mp3",
+    "audio/voice/hmm.mp3",
+    "audio/voice/zzz.mp3",
+    "audio/voice/grrr.mp3",
+    "audio/voice/aha.mp3",
+    "audio/voice/try_again.mp3"
+  ],
+  "available": [
+    "good",
+    "great",
+    "excellent",
+    "awesome",
+    "amazing",
+    "perfect",
+    "fantastic",
+    "well_done",
+    "wow",
+    "oops",
+    "hmm",
+    "zzz",
+    "grrr",
+    "aha",
+    "try_again"
+  ]
+}

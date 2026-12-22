@@ -1,0 +1,4497 @@
+/* ============================================================
+   COZY TILE MATCH V4 — PHASE 2.1 VISUAL REFINEMENT & MASCOT CORRECTION
+   - Modern Rounded Offline-First Typography (Fredoka / Nunito / Thai Offline)
+   - Fresh Tropical Paradise Color Correction (Pearl White, Ivory & Turquoise)
+   - Gameplay IZA Safe Perch (>=12px edge margin, all 10 poses unclipped)
+   - Enlarged Victory IZA (180–200%) + Grounded Branch Perch
+   - Game Over (13) Correction (Thinking Pose, +40% Size, Natural Curved Branch)
+   - Pearl Ivory 3D Tiles + Soft Modern Buttons & Unified Popups
+   ============================================================ */
+
+/* ---------- 1. OFFLINE-FIRST GLOBAL CASUAL TYPOGRAPHY (PHASE 2.3) ----------
+   English Headings & Feedback : Lilita One (OFL-1.1)
+   English UI & Buttons        : Nunito ExtraBold 800 (OFL-1.1)
+   Numbers & Scores            : Nunito Black 900 (OFL-1.1)
+   Thai UI & Headings          : Mitr (OFL-1.1) + bundled CozyThaiOffline (TLWG Loma)
+   100% Offline — ZERO external Google Fonts CDN requests!
+   --------------------------------------------------------------------------- */
+@font-face {
+  font-family: 'Lilita One';
+  src: local('Lilita One'), local('LilitaOne-Regular');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Nunito';
+  src: local('Nunito ExtraBold'), local('Nunito-ExtraBold'), local('Nunito Bold');
+  font-weight: 600 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Nunito';
+  src: local('Nunito Black'), local('Nunito-Black'), local('Nunito ExtraBold');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Mitr';
+  src: local('Mitr Regular'), local('Mitr');
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Mitr';
+  src: local('Mitr SemiBold'), local('Mitr-SemiBold');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Mitr';
+  src: local('Mitr Bold'), local('Mitr-Bold');
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'CozyThaiOffline';
+  src: url('../fonts/CozyThai-Regular.otf') format('opentype');
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'CozyThaiOffline';
+  src: url('../fonts/CozyThai-Bold.otf') format('opentype');
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-display: 'Lilita One', 'Mitr', 'SF Pro Rounded', 'Hiragino Maru Gothic ProN', 'CozyThaiOffline', 'Sukhumvit Set', 'Leelawadee UI', sans-serif;
+  --font-ui: 'Nunito', 'Mitr', 'SF Pro Rounded', 'CozyThaiOffline', 'Sukhumvit Set', 'Leelawadee UI', sans-serif;
+  --font-num: 'Nunito', 'SF Pro Rounded', 'CozyThaiOffline', sans-serif;
+  --font-thai: 'Mitr', 'CozyThaiOffline', 'Sukhumvit Set', 'Leelawadee UI', sans-serif;
+  --font-main: var(--font-ui);
+
+  /* Fresh Tropical Paradise Palette (Bright, Clean, Soft, Vibrant — Reduced Yellow Cast) */
+  --tp-pearl-top: #ffffff;
+  --tp-pearl-btm: #f2f8fd;
+  --tp-ivory-top: #ffffff;
+  --tp-ivory-btm: #f6f9fc;
+  --tp-border-cool: #cde3f4;
+  --tp-sky-accent: #0ea5e9;
+  --tp-turquoise: #14b8a6;
+  --tp-ink-deep: #103761;
+  --tp-ink-muted: #45688f;
+  --tp-wood-top: #c98142;
+  --tp-wood-mid: #9c5b24;
+  --tp-wood-btm: #763f14;
+  --tp-wood-rim: #efd09e;
+  --tp-wood-shadow: #572b0c;
+}
+
+html, body {
+  font-family: var(--font-ui) !important;
+  color: var(--tp-ink-deep);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* English Headings & Game Feedback: Lilita One */
+h1, h2, h3, .tp-title, .tp-popup-title, .play-text, .fx-word {
+  font-family: var(--font-display);
+}
+/* Numbers & Scores: Nunito Black + Tabular alignment */
+#game-score, #game-coins, #home-score, #home-coins, #home-trophies,
+#win-total-score, #win-level-score, #shop-coins-val, #chest-coins, #chest-trophies,
+.tp-stat-badge, .hud-pill, .plaque-right {
+  font-family: var(--font-num);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- ACCESSIBILITY: TEXT SIZE SCALES (All 3 Preserved) ---------- */
+html.text-size-normal { font-size: 16px; }
+html.text-size-large  { font-size: 17.5px; }
+html.text-size-xl     { font-size: 19px; }
+
+/* Thai UI: Mitr + bundled CozyThaiOffline, generous line-height so vowels/tone marks NEVER clip */
+html[lang="th"] body,
+html[lang="th"] button,
+html[lang="th"] input,
+html[lang="th"] select,
+html[lang="th"] .tp-title,
+html[lang="th"] .tp-popup-title,
+html[lang="th"] .play-text,
+html[lang="th"] .brain-pill-name {
+  font-family: var(--font-thai) !important;
+  line-height: 1.42;
+  letter-spacing: 0;
+}
+/* Keep Game Feedback strictly Lilita One English even in Thai UI mode */
+html[lang="th"] .fx-word,
+html[lang="th"] .fx-outline,
+html[lang="th"] .fx-fill {
+  font-family: var(--font-display) !important;
+  line-height: 1.08;
+}
+
+/* Crisp IZA rendering without blurriness */
+.pico-sprite {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: auto;
+}
+
+/* Reduce Motion global overrides for Phase 2.1 animations */
+body.reduce-motion .tp-win-hop,
+body.reduce-motion .tp-sparkle-twinkle,
+body.reduce-motion .tp-glow-burst,
+body.reduce-motion .tp-try-again-hero::after {
+  animation: none !important;
+}
+
+/* ---------- 2. FRESH TROPICAL HOME SCREEN REFINEMENT ---------- */
+.home-credit-line {
+  width: 100%;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.94);
+  letter-spacing: 0.03em;
+  text-shadow: 0 1px 4px rgba(6, 32, 60, 0.62);
+  padding: 1px 0 2px;
+  flex-shrink: 0;
+  line-height: 1.2;
+}
+
+.home-theme-pill {
+  font-family: var(--font-display);
+  background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%) !important;
+  border: 2px solid #ffffff !important;
+  color: #ffffff !important;
+  font-size: 0.9rem !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 2px rgba(6, 38, 72, 0.36) !important;
+  box-shadow: 0 4px 12px rgba(6, 56, 98, 0.28) !important;
+}
+
+/* Home Mascot Stage */
+.home-pico-stage {
+  margin-top: -6px;
+  margin-bottom: -12px;
+}
+.home-pico-btn {
+  margin-bottom: 18px;
+  transform: translateX(-20px);
+}
+.pico-feet-shadow {
+  bottom: 16px;
+  transform: translateX(calc(-50% - 18px));
+  width: 132px;
+  height: 18px;
+  background: radial-gradient(ellipse at center, rgba(22, 11, 3, 0.72) 0%, rgba(22, 11, 3, 0.36) 48%, transparent 78%);
+}
+
+/* Clean Pearl White Speech Bubble (removes yellow tint) */
+.home-pico-bubble {
+  right: 2px;
+  top: 4px;
+  width: min(44%, 166px);
+  background: linear-gradient(180deg, #ffffff 0%, #f1f9ff 100%) !important;
+  border: 2.5px solid #e0f2fe !important;
+  border-radius: 20px !important;
+  padding: 7px 10px !important;
+  box-shadow: 0 6px 16px rgba(8, 44, 78, 0.2) !important;
+}
+.home-pico-bubble::after {
+  background: #f3faff !important;
+  border-left: 2px solid #e0f2fe !important;
+  border-bottom: 2px solid #e0f2fe !important;
+}
+.pico-bubble-title {
+  font-family: var(--font-display);
+  font-size: 0.72rem !important;
+  font-weight: 800 !important;
+  color: #0284c7 !important;
+}
+.pico-bubble-msg {
+  font-size: 0.88rem !important;
+  font-weight: 800 !important;
+  color: var(--tp-ink-deep) !important;
+  line-height: 1.24 !important;
+}
+
+/* Clean Pearl Score Pill */
+.home-score-pill {
+  background: linear-gradient(180deg, #ffffff 0%, #eef8ff 100%) !important;
+  border: 2px solid #bae6fd !important;
+  color: var(--tp-ink-deep) !important;
+  font-size: 0.96rem !important;
+  font-weight: 800 !important;
+  box-shadow: 0 4px 12px rgba(8, 46, 84, 0.2) !important;
+}
+
+/* Softer Typography & Shadows on Home Buttons */
+.wood-plaque-content {
+  text-shadow: 0 1.5px 2.5px rgba(28, 12, 2, 0.65) !important;
+}
+.plaque-sub-row {
+  color: #f0f9ff !important;
+}
+.asset-pill-btn {
+  font-family: var(--font-display);
+  filter: drop-shadow(0 5px 8px rgba(8, 42, 74, 0.26)) !important;
+}
+.asset-pill-inner {
+  text-shadow: 0 1.5px 3px rgba(6, 28, 52, 0.36) !important;
+}
+.home-play-btn .play-text {
+  font-family: var(--font-display);
+  color: #ffffff !important;
+  -webkit-text-stroke: 1.4px rgba(16, 102, 42, 0.78) !important;
+  text-shadow: 0 2.5px 0 rgba(14, 92, 36, 0.78), 0 4px 8px rgba(6, 36, 20, 0.24) !important;
+}
+.home-wood-dock {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 2px, transparent 2px, transparent 14px),
+    linear-gradient(180deg, #ba7437 0%, #8f501e 55%, #6e3a12 100%) !important;
+  border-top: 2.5px solid #efd09e !important;
+  box-shadow: 0 -4px 16px rgba(8, 34, 58, 0.32), inset 0 2px 3px rgba(255, 240, 214, 0.3) !important;
+}
+.dock-nav-card {
+  border: 2px solid #e3b374 !important;
+  background: linear-gradient(180deg, #ab662b 0%, #804518 100%) !important;
+  box-shadow: 0 3px 0 #572b0c, inset 0 1px 2px rgba(255, 240, 214, 0.32) !important;
+}
+.dock-nav-label {
+  font-size: clamp(0.8rem, 2.7vw, 0.9rem) !important;
+  font-weight: 800 !important;
+  color: #ffffff !important;
+  text-shadow: 0 1px 2.5px rgba(24, 10, 2, 0.68) !important;
+}
+
+/* ---------- 3. GAMEPLAY IZA SAFE PERCH (>=12px EDGE MARGIN, ALL 10 POSES) ---------- */
+.wood-top-bar {
+  background:
+    repeating-linear-gradient(180deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 2px, transparent 2px, transparent 9px),
+    linear-gradient(180deg, #cf8342 0%, #a55c24 55%, #804215 100%) !important;
+  border: 2.5px solid #efd09e !important;
+  box-shadow: 0 4px 0 #5b2d0c, 0 6px 14px rgba(8, 36, 62, 0.28), inset 0 2px 3px rgba(255, 242, 218, 0.4) !important;
+}
+.wood-inset-pill {
+  background: linear-gradient(180deg, #683410 0%, #8d4d1f 100%) !important;
+  border: 1.5px solid #e6b87b !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 2px rgba(20, 8, 0, 0.58) !important;
+}
+.wood-inset-pill.clickable {
+  background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%) !important;
+  border-color: #e0f2fe !important;
+}
+
+.progress-text {
+  font-family: var(--font-display);
+  -webkit-text-stroke: 1.5px rgba(10, 44, 78, 0.72) !important;
+  text-shadow: 0 1.5px 3px rgba(6, 28, 52, 0.56) !important;
+}
+.progress-track {
+  background: rgba(10, 42, 74, 0.6) !important;
+  border: 2px solid rgba(255, 255, 255, 0.94) !important;
+  box-shadow: 0 2px 6px rgba(6, 32, 58, 0.24), inset 0 2px 4px rgba(0, 0, 0, 0.32) !important;
+}
+.progress-fill {
+  background: linear-gradient(90deg, #38bdf8 0%, #34d399 100%) !important;
+}
+
+/* Gameplay Tray Zone: 86px left gutter gives IZA >= 12px margin from left edge AND keeps tray slots 100% clear! */
+.game-dock-zone {
+  padding: 6px 10px 2px 86px !important;
+  min-height: 82px;
+}
+.game-pico-perch {
+  position: absolute;
+  left: 12px;
+  bottom: 0;
+  width: 76px;
+  height: 94px;
+  z-index: 19;
+  pointer-events: none;
+  overflow: visible;
+}
+.game-pico-branch-lip {
+  position: absolute;
+  left: -2px;
+  right: -12px;
+  bottom: 6px;
+  width: calc(100% + 14px);
+  height: 24px;
+  z-index: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 5px rgba(8, 34, 58, 0.36));
+}
+.game-pico-feet-shadow {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 18px;
+  width: 44px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(24, 12, 3, 0.72) 0%, transparent 76%);
+  z-index: 2;
+  pointer-events: none;
+  transition: width 0.2s ease, opacity 0.2s ease;
+}
+.game-pico-btn {
+  position: absolute !important;
+  left: 0 !important;
+  bottom: 18px !important;
+  width: 72px !important;
+  height: auto !important;
+  min-height: 44px;
+  z-index: 3 !important;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transform: none !important;
+  pointer-events: auto;
+  overflow: visible;
+}
+.game-pico-btn .pico-sprite {
+  filter: drop-shadow(0 4px 6px rgba(8, 32, 54, 0.28));
+}
+
+/* Unclipped Pearl White Gameplay Speech Pill */
+.mini-speech-bubble {
+  max-width: min(62vw, 232px);
+  white-space: nowrap;
+  font-size: 0.78rem !important;
+  font-weight: 800 !important;
+  padding: 2px 11px !important;
+  background: rgba(255, 255, 255, 0.97) !important;
+  color: var(--tp-ink-deep) !important;
+  border: 2px solid #7dd3fc !important;
+  box-shadow: 0 3px 10px rgba(8, 42, 74, 0.22) !important;
+}
+
+/* Remove FREE badges visually (boosters remain 100% free & unlimited!) */
+.booster-free-tag:not(.locked-tag) {
+  display: none !important;
+}
+
+/* Softer Modern Booster Labels (no harsh heavy black border!) */
+.booster-art-wrap {
+  filter: drop-shadow(0 5px 8px rgba(6, 32, 58, 0.34)) !important;
+}
+.booster-label {
+  font-family: var(--font-display);
+  font-size: clamp(0.88rem, 2.9vw, 0.98rem) !important;
+  font-weight: 800 !important;
+  color: #ffffff !important;
+  -webkit-text-stroke: 1.8px rgba(10, 44, 78, 0.78) !important;
+  paint-order: stroke fill;
+  text-shadow: 0 2px 4px rgba(6, 30, 56, 0.58) !important;
+}
+
+/* 5-Slot and 6-Slot Wooden Trays with matching Carved Wood & Tropical Leaves */
+.dock-outer:not(.use-tray7-art) {
+  background:
+    repeating-linear-gradient(180deg, rgba(255,255,255,0.05) 0px, rgba(255,255,255,0.05) 2px, transparent 2px, transparent 10px),
+    linear-gradient(180deg, #cf8342 0%, #a55c24 52%, #7a3e13 100%);
+  border: 3px solid #efd09e;
+  border-radius: 20px;
+  padding: 11px 10px 10px;
+  box-shadow:
+    0 5px 0 #572b0c,
+    0 8px 16px rgba(8, 34, 58, 0.34),
+    inset 0 2px 4px rgba(255, 240, 214, 0.42);
+  overflow: visible;
+}
+.dock-leaf-decor {
+  display: none;
+  position: absolute;
+  inset: -13px -6px -7px -6px;
+  pointer-events: none;
+  z-index: 4;
+}
+.dock-outer:not(.use-tray7-art) .dock-leaf-decor {
+  display: block;
+}
+
+/* ---------- 4. PEARL WHITE / SOFT IVORY 3D TILES (CLEAN, NON-YELLOW) ---------- */
+.tile {
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
+    inset 0 -2px 3px rgba(148, 163, 184, 0.22),
+    0 3.5px 0 #edf1f6,
+    0 6.5px 0 #d2dae4,
+    0 9px 0 #b1bece,
+    0 13px 18px rgba(8, 38, 70, 0.28),
+    0 3px 6px rgba(8, 38, 70, 0.16) !important;
+}
+/* Clean up yellow cast ONLY on the blank cushion sprite — fruit/character art stays 100% vibrant & untouched! */
+.tile-bg-spr,
+.dock-tile-bg {
+  filter: brightness(1.07) saturate(0.58) contrast(1.02);
+}
+body.tile-style-pastel .tile-bg-spr { filter: hue-rotate(295deg) saturate(1.15) brightness(1.04) !important; }
+body.tile-style-mint .tile-bg-spr { filter: hue-rotate(115deg) saturate(1.12) brightness(1.04) !important; }
+body.tile-style-gold .tile-bg-spr { filter: sepia(0.28) saturate(1.3) brightness(1.05) !important; }
+body.tile-style-midnight .tile-bg-spr { filter: hue-rotate(185deg) saturate(1.22) brightness(1.0) !important; }
+.tile.mystery-hidden .tile-bg-spr { filter: sepia(0.32) saturate(1.25) brightness(0.98) !important; }
+.tile.memory-hidden .tile-bg-spr { filter: hue-rotate(205deg) saturate(1.45) brightness(0.96) !important; }
+
+.tile-art {
+  filter: drop-shadow(0 1.5px 2.5px rgba(12, 34, 62, 0.18)) !important;
+}
+.tile.blocked {
+  filter: brightness(0.74) saturate(0.86) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.32),
+    0 3px 0 #cad3de,
+    0 5.5px 0 #aab6c6,
+    0 7.5px 0 #8a98ab,
+    0 10px 14px rgba(6, 28, 52, 0.26) !important;
+}
+.tile.hidden-stack-top {
+  box-shadow:
+    0 3.5px 0 #e2e8f0,
+    0 6.5px 0 #ffffff,
+    0 9.5px 0 #cbd5e1,
+    0 12.5px 0 #ffffff,
+    0 15.5px 0 #94a3b8,
+    0 20px 22px rgba(8, 36, 66, 0.34) !important;
+}
+.tile.link-highlight {
+  box-shadow: 0 0 0 3px #38bdf8, 0 4px 0 #dbe4ee, 0 8px 0 #a3b3c6, 0 13px 18px rgba(8, 38, 68, 0.3) !important;
+}
+.tile.hint-glow {
+  box-shadow: 0 0 0 4px #38bdf8, 0 0 22px rgba(56, 189, 248, 0.92), 0 5px 0 #cbd5e1 !important;
+}
+
+/* ---------- 3D SPECIAL TILE MECHANICS ---------- */
+.tile.is-locked {
+  cursor: not-allowed;
+  filter: brightness(0.95) saturate(0.92);
+}
+.tile-lock-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 13px;
+  background: linear-gradient(180deg, rgba(16, 26, 46, 0.06) 0%, rgba(16, 26, 46, 0.22) 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 3px;
+  z-index: 5;
+  pointer-events: none;
+}
+.tile-lock-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 9px;
+  border: 2px solid #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2.5px 0 rgba(0, 0, 0, 0.28), 0 4px 8px rgba(0, 0, 0, 0.28), inset 0 2px 3px rgba(255, 255, 255, 0.55);
+}
+.tile-badge-corner {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 6;
+  box-shadow: 0 2.5px 0 rgba(0, 0, 0, 0.24), 0 4px 8px rgba(0, 0, 0, 0.26), inset 0 2px 3px rgba(255, 255, 255, 0.65);
+  pointer-events: none;
+}
+.tile-ice-overlay {
+  position: absolute;
+  inset: -1px;
+  border-radius: 13px;
+  background:
+    radial-gradient(circle at 22% 20%, rgba(255, 255, 255, 0.74) 0%, transparent 38%),
+    linear-gradient(145deg, rgba(206, 244, 255, 0.44) 0%, rgba(96, 200, 252, 0.26) 55%, rgba(14, 165, 233, 0.36) 100%);
+  border: 2.5px solid rgba(224, 248, 255, 0.96);
+  box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.74), inset 0 -4px 8px rgba(2, 132, 199, 0.36);
+  pointer-events: none;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 2px;
+  z-index: 4;
+}
+.tile-ice-crystal {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #e0f7ff, #38bdf8);
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 2px 4px rgba(3, 105, 161, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ============================================================
+   FULL-SCREEN TROPICAL PARADISE SCREENS (03–15 MASTER DESIGN)
+   ============================================================ */
+.modal-backdrop.tropical-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 4000;
+  background: rgba(8, 32, 58, 0.44);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.modal-backdrop.tropical-screen.open {
+  display: flex;
+}
+
+.tp-frame {
+  position: relative;
+  width: var(--app-w, min(100vw, calc(100dvh * 9 / 16)));
+  max-width: 100vw;
+  height: var(--app-h, 100dvh);
+  background-size: cover;
+  background-position: center top;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: max(8px, var(--safe-top)) 12px max(10px, var(--safe-bottom));
+  gap: 6px;
+  overflow: hidden;
+  animation: tpFadeIn 0.22s ease;
+}
+.tp-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 42, 76, 0.1) 0%, rgba(8, 42, 76, 0.04) 50%, rgba(8, 42, 76, 0.2) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+.tp-frame > * {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+}
+@keyframes tpFadeIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Shared Tropical Screen Header: Round Wood Back Button + Modern Clean 3D Bubble Title */
+.tp-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-height: 48px;
+  padding: 0 50px;
+}
+.tp-back-btn {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  min-width: 44px;
+  min-height: 44px;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 3px 6px rgba(8, 34, 62, 0.34));
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.tp-back-btn:active { transform: translateY(-50%) scale(0.9); }
+
+.tp-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.68rem, 6.2vw, 2.15rem);
+  font-weight: 900;
+  text-align: center;
+  line-height: 1.18;
+  color: #fffef5;
+  background: linear-gradient(180deg, #ffffff 0%, #fff4b8 54%, #fbbf24 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter:
+    drop-shadow(0 2px 0 #0c528e)
+    drop-shadow(0 -1.2px 0 #0c528e)
+    drop-shadow(1.8px 0 0 #0c528e)
+    drop-shadow(-1.8px 0 0 #0c528e)
+    drop-shadow(0 4px 8px rgba(8, 36, 68, 0.34));
+}
+
+/* Shared Wooden & Fresh Pearl Tropical Panel Cards */
+.tp-wood-panel {
+  width: 100%;
+  background:
+    repeating-linear-gradient(180deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 2px, transparent 2px, transparent 10px),
+    linear-gradient(180deg, var(--tp-wood-top) 0%, var(--tp-wood-mid) 52%, var(--tp-wood-btm) 100%);
+  border: 2.5px solid var(--tp-wood-rim);
+  border-radius: 24px;
+  padding: 10px;
+  box-shadow: 0 5px 0 var(--tp-wood-shadow), 0 12px 24px rgba(8, 36, 64, 0.32), inset 0 2px 4px rgba(255, 240, 214, 0.36);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tp-cream-panel {
+  width: 100%;
+  background: linear-gradient(180deg, var(--tp-pearl-top) 0%, var(--tp-pearl-btm) 100%);
+  border: 3px solid #c68646;
+  box-shadow: 0 0 0 2px #f6d9a6, 0 5px 0 #7b481b, 0 12px 24px rgba(8, 42, 74, 0.28);
+  border-radius: 24px;
+  padding: 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tp-scroll-area {
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 2px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ---------- 5. UNIFIED MODERN TROPICAL CONFIRMATION POPUPS ---------- */
+.tp-popup-card {
+  width: min(92vw, 358px);
+  background: linear-gradient(180deg, #ffffff 0%, #f1f8fe 100%);
+  border: 3.5px solid #c68646;
+  border-radius: 26px;
+  padding: 20px 18px 18px;
+  box-shadow:
+    0 0 0 2.5px #f5d6a3,
+    0 7px 0 #764218,
+    0 18px 38px rgba(6, 32, 60, 0.42);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  animation: modalPop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tp-popup-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%);
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 4px 12px rgba(14, 116, 144, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tp-popup-title {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 800;
+  color: var(--tp-ink-deep);
+  line-height: 1.25;
+}
+.tp-popup-desc {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--tp-ink-muted);
+  line-height: 1.45;
+  padding: 0 4px;
+}
+.tp-popup-actions {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 4px;
+}
+.tp-popup-actions .btn-3d {
+  min-height: 48px;
+  font-size: 1rem;
+  font-weight: 800;
+  border-width: 2.5px;
+  border-radius: 999px;
+}
+
+/* Modern Softened 3D Buttons (No harsh black borders or muddy shadows) */
+.btn-3d {
+  font-family: var(--font-display) !important;
+  border: 2.5px solid rgba(255, 255, 255, 0.94) !important;
+  border-radius: 999px !important;
+  min-height: 46px;
+  font-size: 0.98rem !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 2px rgba(6, 30, 56, 0.26) !important;
+  box-shadow: 0 4px 0 rgba(10, 44, 78, 0.2), 0 7px 14px rgba(10, 44, 78, 0.18) !important;
+}
+.btn-3d.btn-green  { background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%) !important; box-shadow: 0 4px 0 #15803d, 0 7px 14px rgba(22, 163, 74, 0.26) !important; }
+.btn-3d.btn-blue   { background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%) !important; box-shadow: 0 4px 0 #0369a1, 0 7px 14px rgba(2, 132, 199, 0.26) !important; }
+.btn-3d.btn-amber  { background: linear-gradient(180deg, #fbbf24 0%, #ea580c 100%) !important; box-shadow: 0 4px 0 #c2410c, 0 7px 14px rgba(234, 88, 12, 0.24) !important; }
+.btn-3d.btn-purple { background: linear-gradient(180deg, #a855f7 0%, #7c3aed 100%) !important; box-shadow: 0 4px 0 #5b21b6, 0 7px 14px rgba(124, 58, 237, 0.26) !important; }
+.btn-3d.btn-rose   { background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%) !important; box-shadow: 0 4px 0 #be123c, 0 7px 14px rgba(225, 29, 72, 0.26) !important; }
+.btn-3d.btn-slate  { background: linear-gradient(180deg, #94a3b8 0%, #64748b 100%) !important; box-shadow: 0 4px 0 #475569, 0 7px 14px rgba(71, 85, 105, 0.22) !important; }
+
+/* ---------- 6. SHARED IZA HERO PERCH (SECONDARY SCREENS) ---------- */
+.tp-iza-stage {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 112px;
+  flex-shrink: 0;
+}
+.tp-iza-branch {
+  position: absolute;
+  left: -14px;
+  right: -14px;
+  bottom: -6px;
+  height: 36px;
+  z-index: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 6px rgba(6, 30, 56, 0.32));
+}
+.tp-iza-stage .pico-sprite {
+  position: relative;
+  z-index: 3;
+  margin-bottom: 10px;
+}
+.tp-cloud-bubble {
+  position: absolute;
+  right: 4px;
+  top: 8px;
+  max-width: 46%;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f9ff 100%);
+  border: 2.5px solid #e0f2fe;
+  border-radius: 22px;
+  padding: 8px 12px;
+  color: var(--tp-ink-deep);
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.24;
+  box-shadow: 0 5px 14px rgba(8, 42, 74, 0.22);
+  z-index: 4;
+}
+
+.tp-sim-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffffff 0%, #eff7fd 100%);
+  border: 2px solid #bae6fd;
+  color: var(--tp-ink-deep);
+  font-size: 0.8rem;
+  font-weight: 800;
+  box-shadow: 0 3px 8px rgba(8, 38, 68, 0.18);
+}
+
+.tp-wood-ribbon {
+  font-family: var(--font-display);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 22px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #b87134, #844819);
+  border: 2.5px solid #f2d39e;
+  color: #ffffff;
+  font-size: 1.06rem;
+  font-weight: 800;
+  text-shadow: 0 1.5px 2.5px rgba(24, 10, 0, 0.56);
+  box-shadow: 0 4px 0 #572b0c, 0 6px 12px rgba(8, 34, 62, 0.26);
+}
+
+/* ---------- 7. LEVEL COMPLETE (12) — ENLARGED VICTORY IZA (180–200%) + ISLAND PERCH ---------- */
+#modal-win .tp-frame {
+  justify-content: space-between;
+  gap: 4px;
+  padding-top: max(6px, var(--safe-top));
+  padding-bottom: max(10px, var(--safe-bottom));
+}
+.tp-win-stage {
+  position: relative;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 210px;
+  max-height: 268px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: visible;
+  margin: -6px 0 -8px;
+}
+.tp-win-rays {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -52%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 248, 196, 0.86) 0%, rgba(125, 211, 252, 0.34) 44%, transparent 72%);
+  pointer-events: none;
+  z-index: 1;
+}
+.tp-win-perch-svg {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 2px;
+  width: min(88%, 310px);
+  height: 52px;
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 10px rgba(6, 34, 62, 0.34));
+}
+.tp-win-feet-shadow {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 24px;
+  width: 128px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(26, 12, 2, 0.68) 0%, rgba(26, 12, 2, 0.3) 50%, transparent 78%);
+  z-index: 3;
+  pointer-events: none;
+}
+#win-pico {
+  position: relative;
+  z-index: 4;
+  margin-bottom: 24px;
+  filter: drop-shadow(0 8px 14px rgba(8, 38, 68, 0.3));
+}
+.tp-win-hop {
+  animation: winIzaHop 2.1s ease-in-out infinite;
+  transform-origin: 50% 96%;
+}
+@keyframes winIzaHop {
+  0%, 100% { transform: translateY(0) scale(1); }
+  24% { transform: translateY(-10px) scale(1.03, 1.03); }
+  48% { transform: translateY(0) scale(1.03, 0.97); }
+  62% { transform: translateY(-4px) scale(1.01); }
+}
+.tp-sparkle-twinkle {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  animation: sparkleTwinkle 1.8s ease-in-out infinite;
+}
+@keyframes sparkleTwinkle {
+  0%, 100% { transform: scale(0.75) rotate(0deg); opacity: 0.6; }
+  50% { transform: scale(1.18) rotate(22deg); opacity: 1; }
+}
+
+/* ---------- 8. GAME OVER (13) — THINKING POSE, +40% SIZE, NATURAL CURVED BRANCH, DIMMED BG ---------- */
+#modal-gameover .tp-frame {
+  justify-content: space-evenly;
+  gap: 10px;
+}
+#modal-gameover .tp-frame::before {
+  background: linear-gradient(180deg, rgba(6, 22, 46, 0.36) 0%, rgba(8, 28, 56, 0.28) 48%, rgba(6, 22, 46, 0.48) 100%);
+}
+.tp-go-hero {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+  justify-content: center;
+  min-height: 0;
+}
+.tp-go-stage {
+  position: relative;
+  width: 100%;
+  min-height: 224px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: visible;
+}
+.tp-go-branch-svg {
+  position: absolute;
+  left: -14px;
+  right: -14px;
+  bottom: -6px;
+  width: calc(100% + 28px);
+  height: 66px;
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 12px rgba(4, 18, 38, 0.48));
+}
+.tp-go-feet-shadow {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 24px;
+  width: 112px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(20, 9, 2, 0.78) 0%, rgba(20, 9, 2, 0.38) 48%, transparent 78%);
+  z-index: 3;
+  pointer-events: none;
+}
+#lose-pico {
+  position: relative;
+  z-index: 4;
+  margin-bottom: 24px;
+  filter: drop-shadow(0 8px 12px rgba(6, 22, 46, 0.34));
+}
+.tp-go-level-wrap {
+  position: relative;
+  z-index: 5;
+  margin-top: -16px;
+}
+.tp-go-speech {
+  position: relative;
+  width: min(94%, 342px);
+  background: linear-gradient(180deg, #ffffff 0%, #f1f8fe 100%);
+  border: 2.5px solid #e0f2fe;
+  border-radius: 26px;
+  padding: 11px 18px;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(6, 28, 56, 0.28);
+  margin-top: 2px;
+}
+.tp-go-speech::before {
+  content: '';
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 16px;
+  height: 16px;
+  background: #ffffff;
+  border-left: 2.5px solid #e0f2fe;
+  border-top: 2.5px solid #e0f2fe;
+}
+#gameover-desc {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-display);
+  font-size: 1.08rem !important;
+  font-weight: 800 !important;
+  color: var(--tp-ink-deep) !important;
+  line-height: 1.32 !important;
+}
+.tp-try-again-hero {
+  height: 68px !important;
+  font-size: 1.48rem !important;
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.45);
+}
+.tp-try-again-hero::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -65%;
+  width: 42%;
+  height: 150%;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.46) 50%, transparent 80%);
+  transform: skewX(-22deg);
+  animation: sheenSweep 3.4s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* ---------- 03 BRAIN CHALLENGE ---------- */
+.brain-pill-row {
+  position: relative;
+  width: 100%;
+  min-height: 54px;
+  border: 2.5px solid rgba(255, 255, 255, 0.94);
+  border-radius: 999px;
+  padding: 7px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  color: #ffffff;
+  font-family: inherit;
+  text-align: left;
+  box-shadow: 0 4px 0 rgba(8, 34, 62, 0.22), 0 6px 12px rgba(8, 34, 62, 0.22), inset 0 2px 4px rgba(255, 255, 255, 0.42);
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.brain-pill-row:active { transform: translateY(2px) scale(0.97); }
+.brain-pill-row.brain-pill-easy      { background: linear-gradient(180deg, #52e568 0%, #16a34a 100%) !important; color: #ffffff !important; border-color: #ffffff !important; }
+.brain-pill-row.brain-pill-normal    { background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%) !important; color: #ffffff !important; border-color: #ffffff !important; }
+.brain-pill-row.brain-pill-hard      { background: linear-gradient(180deg, #fbbf24 0%, #ea580c 100%) !important; color: #ffffff !important; border-color: #ffffff !important; }
+.brain-pill-row.brain-pill-expert    { background: linear-gradient(180deg, #c084fc 0%, #7c3aed 100%) !important; color: #ffffff !important; border-color: #ffffff !important; }
+.brain-pill-row.brain-pill-master    { background: linear-gradient(180deg, #f472b6 0%, #db2777 100%) !important; color: #ffffff !important; border-color: #ffffff !important; }
+.brain-pill-row.brain-pill-genius    { background: linear-gradient(180deg, #2dd4bf 0%, #0d9488 100%) !important; color: #ffffff !important; border-color: #ffffff !important; }
+.brain-pill-row.brain-pill-legendary { background: linear-gradient(180deg, #fb7185 0%, #be123c 100%) !important; color: #ffffff !important; border-color: #ffffff !important; }
+.brain-pill-row.brain-pill-daily     { background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%) !important; color: #4a1c00 !important; border-color: #ffffff !important; }
+
+.brain-pill-name {
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  font-weight: 800;
+  text-shadow: 0 1px 2.5px rgba(0, 0, 0, 0.28);
+  line-height: 1.15;
+}
+.brain-pill-daily .brain-pill-name { text-shadow: none; }
+.brain-pill-desc {
+  font-size: 0.78rem;
+  font-weight: 700;
+  opacity: 0.96;
+  line-height: 1.24;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.24);
+}
+.brain-pill-daily .brain-pill-desc { text-shadow: none; color: #5c2400; }
+.brain-pill-meta {
+  font-size: 0.74rem;
+  font-weight: 800;
+  background: rgba(8, 32, 58, 0.22);
+  border: 1.5px solid rgba(255, 255, 255, 0.78);
+  border-radius: 999px;
+  padding: 4px 10px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tp-brain-opts {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+.tp-opt-pill {
+  min-height: 44px;
+  border-radius: 999px;
+  border: 2px solid #efd09e;
+  background: linear-gradient(180deg, #9d5b24, #763e13);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 800;
+  padding: 5px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #52280a;
+}
+.tp-opt-pill.active {
+  background: linear-gradient(180deg, #0ea5e9, #0284c7);
+  border-color: #ffffff;
+  box-shadow: 0 3px 0 #0369a1;
+}
+
+/* ---------- 04 ADVENTURE MAP ---------- */
+.tp-map-world-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 100%);
+  border: 2.5px solid #ffffff;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.96rem;
+  box-shadow: 0 4px 12px rgba(6, 56, 98, 0.32);
+}
+.tp-map-world-bar .map-nav-btn {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.tp-map-scroll {
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  border-radius: 22px;
+  border: 3px solid #efd09e;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  padding: 22px 14px 36px;
+  box-shadow: inset 0 0 24px rgba(6, 32, 58, 0.26);
+}
+.tp-map-path {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 18px;
+}
+.tp-map-svg-trail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.tp-stone-row {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+.tp-stone-btn {
+  position: relative;
+  width: 66px;
+  height: 58px;
+  border-radius: 50% / 44%;
+  border: 3px solid #ffffff;
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #e4edf5 68%, #c2d1e0 100%);
+  box-shadow: 0 5px 0 #8fa3b8, 0 10px 14px rgba(6, 32, 58, 0.32);
+  color: var(--tp-ink-deep);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.08rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  cursor: pointer;
+}
+.tp-stone-btn.current {
+  border-color: #ffffff;
+  background: radial-gradient(circle at 35% 28%, #fde047 0%, #f59e0b 72%, #d97706 100%);
+  box-shadow: 0 5px 0 #b45309, 0 0 20px 4px rgba(253, 224, 71, 0.85);
+  color: #4a1c00;
+}
+.tp-stone-btn.locked {
+  border-color: #cbd5e1;
+  background: radial-gradient(circle at 35% 30%, #e2e8f0 0%, #94a3b8 75%, #64748b 100%);
+  box-shadow: 0 5px 0 #475569;
+  color: #334155;
+  cursor: not-allowed;
+}
+.tp-map-iza-pin {
+  position: absolute;
+  bottom: 46px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 5;
+  filter: drop-shadow(0 6px 8px rgba(6, 30, 56, 0.4));
+}
+.tp-map-chest-pin {
+  position: absolute;
+  top: -28px;
+  right: -22px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* ---------- 05 LEVEL RACE ---------- */
+.tp-race-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #b87134 0%, #864818 100%);
+  border: 2.5px solid #efd09e;
+  box-shadow: 0 4px 0 #572b0c, 0 6px 12px rgba(6, 32, 58, 0.24);
+  color: #ffffff;
+}
+.tp-race-row.is-player {
+  background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 100%);
+  border: 3px solid #fde047;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.72), 0 4px 0 #0369a1;
+}
+.tp-race-mid {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.tp-race-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.92rem;
+  font-weight: 800;
+  text-shadow: 0 1px 2px rgba(12, 24, 42, 0.48);
+}
+.tp-race-segments {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(10, 32, 56, 0.42);
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+}
+.tp-race-seg {
+  height: 11px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.16);
+}
+.tp-race-seg.filled {
+  background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.72);
+}
+
+/* ---------- 06 WORLD RANKING ---------- */
+.tp-wood-tabs {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 5px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #b87134, #844819);
+  border: 2.5px solid #efd09e;
+  box-shadow: 0 4px 0 #572b0c;
+}
+.tp-tab-pill {
+  min-height: 44px;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.32);
+}
+.tp-tab-pill.active {
+  background: linear-gradient(180deg, #38bdf8, #0284c7);
+  color: #ffffff;
+  border-color: #ffffff;
+  text-shadow: 0 1px 2px rgba(6, 40, 74, 0.35);
+  box-shadow: 0 3px 8px rgba(6, 48, 86, 0.28);
+}
+.tp-stump-podium {
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  padding: 4px 6px 0;
+}
+.tp-stump-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.tp-stump-box {
+  width: 100%;
+  border-radius: 16px 16px 8px 8px;
+  background: linear-gradient(180deg, #ba7336 0%, #864918 100%);
+  border: 2.5px solid #efd09e;
+  box-shadow: 0 4px 0 #572b0c;
+  padding: 6px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(20, 8, 0, 0.55);
+}
+.tp-stump-box.r1 { min-height: 78px; border-color: #fde047; }
+.tp-stump-box.r2 { min-height: 62px; }
+.tp-stump-box.r3 { min-height: 54px; }
+.tp-lb-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f8fe 100%);
+  border: 2px solid var(--tp-border-cool);
+  color: var(--tp-ink-deep);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+.tp-lb-row.is-player {
+  background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%);
+  border-color: #0ea5e9;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.55);
+}
+
+/* ---------- 07 DAILY REWARDS ---------- */
+.tp-daily-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+.tp-daily-card {
+  position: relative;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f8fe 100%);
+  border: 2px solid var(--tp-border-cool);
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  color: var(--tp-ink-deep);
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+.tp-daily-card.today {
+  background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%);
+  border-color: #0ea5e9;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.72);
+}
+.tp-daily-card.claimed { opacity: 0.86; }
+.tp-daily-card.locked { filter: grayscale(0.4) brightness(0.95); }
+.tp-daily-card.day7 {
+  grid-column: span 3;
+  flex-direction: row;
+  justify-content: space-around;
+  padding: 9px 14px;
+  background: linear-gradient(90deg, #fef08a 0%, #fde047 100%);
+  border-color: #ffffff;
+}
+.tp-check-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #4ade80, #16a34a);
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- 08 BEACH SHOP ---------- */
+.tp-shop-awning {
+  width: 100%;
+  height: 24px;
+  border-radius: 16px 16px 8px 8px;
+  background: repeating-linear-gradient(90deg, #0ea5e9 0px, #0ea5e9 26px, #ffffff 26px, #ffffff 52px);
+  border: 2px solid #0369a1;
+  box-shadow: 0 5px 10px rgba(8, 36, 64, 0.24);
+}
+.tp-shop-tabs {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #b87134, #844819);
+  border: 2.5px solid #efd09e;
+}
+.tp-shop-tabs .tp-tab-pill {
+  padding: 0 3px;
+  font-size: 0.76rem;
+  min-height: 40px;
+}
+.tp-shop-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.tp-shop-card {
+  border-radius: 18px;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f8fe 100%);
+  border: 2px solid var(--tp-border-cool);
+  padding: 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  color: var(--tp-ink-deep);
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+.tp-shop-card.equipped {
+  border-color: #14b8a6;
+  box-shadow: 0 0 14px rgba(20, 184, 166, 0.45);
+}
+.tp-shop-btn-row {
+  width: 100%;
+  display: flex;
+  gap: 4px;
+}
+.tp-shop-action {
+  flex: 1;
+  min-height: 44px;
+  border-radius: 999px;
+  border: 2px solid #ffffff;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.82rem;
+  color: #ffffff;
+  background: linear-gradient(180deg, #f59e0b, #d97706);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+}
+.tp-shop-action.equipped { background: linear-gradient(180deg, #34d399, #059669); }
+.tp-shop-action.owned { background: linear-gradient(180deg, #38bdf8, #0284c7); }
+.tp-shop-preview-btn {
+  width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  background: linear-gradient(180deg, #a855f7, #7c3aed);
+  color: #ffffff;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* ---------- 09 BRAIN STATS ---------- */
+.tp-stats-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+}
+.tp-stat-tile {
+  background: linear-gradient(180deg, #ffffff 0%, #f1f8fe 100%);
+  border: 2px solid var(--tp-border-cool);
+  border-radius: 16px;
+  padding: 8px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.tp-stat-lbl { font-size: 0.82rem; font-weight: 800; color: var(--tp-ink-muted); }
+.tp-stat-badge {
+  min-width: 78px;
+  padding: 3px 13px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #0ea5e9, #0284c7);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 1.04rem;
+  font-weight: 800;
+  text-align: center;
+}
+.tp-chart-wood {
+  width: 100%;
+  background: linear-gradient(180deg, #164e7a, #0c3558);
+  border: 2.5px solid #7dd3fc;
+  border-radius: 16px;
+  padding: 9px 9px 5px;
+  color: #ffffff;
+}
+
+/* ---------- 11 SETTINGS ---------- */
+.tp-set-row {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f8fe 100%);
+  border: 2px solid var(--tp-border-cool);
+  padding: 7px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 0.94rem;
+  color: var(--tp-ink-deep);
+}
+.tp-seg-group {
+  display: inline-flex;
+  gap: 3px;
+  background: #dcecf8;
+  padding: 3px;
+  border-radius: 999px;
+}
+.tp-seg-btn {
+  min-height: 36px;
+  padding: 2px 11px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--tp-ink-deep);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.tp-seg-btn.active {
+  background: linear-gradient(180deg, #38bdf8, #0284c7);
+  color: #ffffff;
+  box-shadow: 0 2px 5px rgba(2, 132, 199, 0.28);
+}
+
+/* ---------- 14 TREASURE CHEST & 15 LEAGUE PROMOTION ---------- */
+.tp-chest-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 185px;
+  cursor: pointer;
+}
+.tp-glow-burst {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(254, 240, 138, 0.82) 0%, rgba(125, 211, 252, 0.28) 48%, transparent 72%);
+  animation: burstPulse 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes burstPulse {
+  0%, 100% { transform: scale(0.95); opacity: 0.85; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+.chest-open-pop {
+  animation: chestPopAnim 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes chestPopAnim {
+  0% { transform: scale(0.84) rotate(-4deg); }
+  55% { transform: scale(1.14) rotate(3deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.tp-league-transition {
+  width: 100%;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #b87134, #844819);
+  border: 2.5px solid #efd09e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 800;
+  text-shadow: 0 1px 2px rgba(24, 8, 0, 0.56);
+}
+
+/* ---------- FIRST-TIME INTERACTIVE TUTORIAL OVERLAY ---------- */
+#modal-tutorial .tp-frame {
+  justify-content: space-between;
+  gap: 8px;
+}
+.tut-card {
+  width: 100%;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f8fe 100%);
+  border: 3px solid #7dd3fc;
+  border-radius: 20px;
+  padding: 11px 14px;
+  color: var(--tp-ink-deep);
+  text-align: center;
+  box-shadow: 0 6px 16px rgba(6, 36, 66, 0.22);
+}
+.tut-step-title {
+  font-family: var(--font-display);
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: #0284c7;
+}
+.tut-step-body {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--tp-ink-deep);
+  margin-top: 3px;
+}
+.tut-tray {
+  width: 100%;
+  max-width: 340px;
+  padding: 8px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #c98142, #874818);
+  border: 3px solid #efd09e;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  box-shadow: 0 4px 0 #572b0c;
+}
+.tut-slot {
+  aspect-ratio: 1 / 1.04;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #6e3a15, #8e5022);
+  box-shadow: inset 0 2px 5px rgba(32, 12, 2, 0.52);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tut-board {
+  width: 100%;
+  max-width: 330px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding: 12px;
+  justify-items: center;
+}
+.tut-tile-btn {
+  position: relative;
+  width: 78px;
+  height: 82px;
+  border: none;
+  background: none;
+  padding: 0;
+  border-radius: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 0 #e2e8f0, 0 8px 0 #b1bece, 0 12px 18px rgba(8, 36, 68, 0.28);
+  transition: transform 0.16s ease, opacity 0.2s ease;
+}
+.tut-tile-btn.highlight {
+  animation: tutGlowPulse 1.1s ease-in-out infinite;
+  box-shadow: 0 0 0 4px #38bdf8, 0 0 20px rgba(56, 189, 248, 0.92), 0 6px 0 #b1bece;
+}
+@keyframes tutGlowPulse {
+  0%, 100% { box-shadow: 0 0 0 3px #38bdf8, 0 0 14px rgba(56, 189, 248, 0.8), 0 6px 0 #b1bece; }
+  50% { box-shadow: 0 0 0 5px #7dd3fc, 0 0 24px rgba(56, 189, 248, 1), 0 6px 0 #b1bece; }
+}
+.tut-tile-btn.used {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.3);
+}
+.tut-boosters-demo {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  padding: 8px 4px;
+}
+.tut-booster-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-shadow: 0 1.5px 3px rgba(6, 28, 52, 0.68);
+}
+
+/* ============================================================
+   COZY TILE MATCH V4 — PHASE 2.2 OFFICIAL IZA & PREMIUM EXPERIENCE
+   - Official Game Cover Splash Screen (2.5s fade, tap to skip, desktop blur)
+   - Centered Official IZA Myna on Home (no speech bubble)
+   - Gameplay Bright Pearl White Tiles + 18-22% Anchored IZA Branch Perch
+   - Premium Short Feedback Text System (Rounded Bold Gradient, No Box, Anti-Clutter)
+   - Enlarged Champion (25-30%H) / Sad / Happy Result Screens
+   - Circular IZA Portrait Avatar (replaces old green parrot everywhere)
+   ============================================================ */
+
+/* ---------- 1. OFFICIAL SPLASH SCREEN ---------- */
+#splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #094a7a;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  touch-action: manipulation;
+}
+#splash-screen.active {
+  display: flex;
+}
+#splash-screen.visible {
+  opacity: 1;
+}
+#splash-screen.fading-out {
+  opacity: 0;
+  pointer-events: none;
+}
+body.reduce-motion #splash-screen {
+  transition: none !important;
+}
+.splash-blur-bg {
+  position: absolute;
+  inset: -28px;
+  width: calc(100% + 56px);
+  height: calc(100% + 56px);
+  object-fit: cover;
+  filter: blur(22px) brightness(0.76) saturate(1.12);
+  pointer-events: none;
+  z-index: 0;
+}
+.splash-cover-frame {
+  position: relative;
+  z-index: 2;
+  width: min(100vw, calc(100dvh * 941 / 1672));
+  height: 100dvh;
+  max-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 48px rgba(4, 24, 52, 0.55);
+}
+.splash-cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+}
+
+/* ---------- 2. OFFICIAL IZA SPRITE & CIRCULAR PORTRAIT ---------- */
+.pico-sprite {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  background-image: none !important;
+}
+.pico-sprite img.iza-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Circular Official IZA Portrait (replaces old green parrot in Settings/Shop/Profile) */
+.iza-avatar-portrait {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #e0f7ff 0%, #7dd3fc 62%, #0284c7 100%);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  pointer-events: none;
+}
+.iza-avatar-portrait img {
+  width: 128%;
+  height: 128%;
+  object-fit: cover;
+  object-position: 48% 8%;
+  display: block;
+}
+
+/* ---------- 3. HOME SCREEN — OFFICIAL COVER ALIGNMENT (NO SPEECH BUBBLE) ---------- */
+.home-pico-bubble,
+#home-pico-bubble {
+  display: none !important;
+}
+.home-pico-stage {
+  margin-top: -6px !important;
+  margin-bottom: -10px !important;
+  min-height: 205px !important;
+  max-height: 318px !important;
+}
+.home-pico-btn {
+  margin-bottom: 18px !important;
+  transform: none !important;
+}
+.pico-feet-shadow {
+  bottom: 16px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: 136px !important;
+  height: 18px !important;
+  background: radial-gradient(ellipse at center, rgba(20, 9, 2, 0.72) 0%, rgba(20, 9, 2, 0.34) 48%, transparent 78%) !important;
+}
+
+/* ---------- 4. GAMEPLAY — BRIGHT PEARL WHITE TILES & ANCHORED IZA PERCH ---------- */
+.mini-speech-bubble,
+#game-pico-speech {
+  display: none !important;
+}
+
+/* Ultra-clean Pearl White Tile Face matching Gameplay Master Design (fruit art untouched!) */
+.tile-bg-spr,
+.dock-tile-bg {
+  filter: brightness(1.11) saturate(0.32) contrast(1.03) !important;
+}
+body.tile-style-pastel .tile-bg-spr { filter: hue-rotate(295deg) saturate(1.12) brightness(1.06) !important; }
+body.tile-style-mint .tile-bg-spr { filter: hue-rotate(115deg) saturate(1.1) brightness(1.06) !important; }
+body.tile-style-gold .tile-bg-spr { filter: sepia(0.26) saturate(1.26) brightness(1.06) !important; }
+body.tile-style-midnight .tile-bg-spr { filter: hue-rotate(185deg) saturate(1.2) brightness(1.02) !important; }
+.tile.mystery-hidden .tile-bg-spr { filter: sepia(0.28) saturate(1.2) brightness(0.98) !important; }
+.tile.memory-hidden .tile-bg-spr { filter: hue-rotate(205deg) saturate(1.38) brightness(0.96) !important; }
+
+/* Gameplay Tray Zone: 92px left space => IZA sits at ~19-21% width with >=12px left margin! */
+.game-dock-zone {
+  padding: 6px 10px 4px 92px !important;
+  min-height: 92px;
+}
+@media (max-width: 374px) {
+  .game-dock-zone {
+    padding: 6px 8px 4px 84px !important;
+  }
+}
+.game-pico-perch {
+  position: absolute;
+  left: 12px;
+  bottom: 0;
+  width: 80px;
+  height: 102px;
+  z-index: 19;
+  pointer-events: none;
+  overflow: visible;
+}
+@media (max-width: 374px) {
+  .game-pico-perch {
+    left: 10px;
+    width: 74px;
+  }
+}
+.game-pico-branch-lip {
+  position: absolute;
+  left: -4px;
+  right: -14px;
+  bottom: 6px;
+  width: calc(100% + 18px);
+  height: 26px;
+  z-index: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 6px rgba(6, 30, 56, 0.38));
+}
+.game-pico-feet-shadow {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 18px;
+  width: 46px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(22, 10, 2, 0.72) 0%, transparent 76%);
+  z-index: 2;
+  pointer-events: none;
+}
+.game-pico-btn {
+  position: absolute !important;
+  left: 0 !important;
+  bottom: 18px !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 44px;
+  z-index: 3 !important;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: auto;
+  overflow: visible;
+}
+
+/* Cute gentle angry wiggle (respects Reduce Motion) */
+.pico-angry-shake {
+  animation: izaAngryWiggle 0.22s ease-in-out infinite;
+  transform-origin: 50% 94%;
+}
+@keyframes izaAngryWiggle {
+  0%, 100% { transform: rotate(-3deg) translateX(-1.5px); }
+  50% { transform: rotate(3deg) translateX(1.5px); }
+}
+body.reduce-motion .pico-angry-shake,
+body.reduce-motion .pico-worried-shake,
+body.reduce-motion .pico-happy-hop,
+body.reduce-motion .pico-bob {
+  animation: none !important;
+}
+
+/* ---------- 5. PREMIUM SHORT FEEDBACK TEXT SYSTEM (NO BOX, NO CLUTTER) ---------- */
+#feedback-combo-slot {
+  position: absolute;
+  left: 50%;
+  top: 2px;
+  transform: translateX(-50%);
+  z-index: 25;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  width: 92%;
+  overflow: visible;
+}
+#feedback-iza-slot {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 4px);
+  transform: translateX(-50%);
+  z-index: 26;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  overflow: visible;
+}
+
+.fx-word {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.76rem, 7vw, 2.28rem);
+  letter-spacing: 0.02em;
+  line-height: 1.08;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  animation: fxWordPop 1.08s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.fx-word.fx-near-iza {
+  font-size: clamp(1.22rem, 4.7vw, 1.48rem);
+}
+.fx-outline {
+  display: block;
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+  -webkit-text-stroke: 6px #ffffff;
+  paint-order: stroke fill;
+  text-shadow:
+    0 3px 0 rgba(10, 42, 92, 0.94),
+    0 6px 12px rgba(8, 30, 66, 0.44);
+}
+.fx-word.fx-near-iza .fx-outline {
+  -webkit-text-stroke: 4.5px #ffffff;
+  text-shadow:
+    0 2.5px 0 rgba(10, 42, 92, 0.92),
+    0 5px 10px rgba(8, 30, 66, 0.40);
+}
+.fx-fill {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+body.reduce-motion .fx-word {
+  animation: fxWordFadeOnly 1.0s ease forwards;
+}
+@keyframes fxWordPop {
+  0%   { opacity: 0; transform: translateY(8px) scale(0.85); }
+  18%  { opacity: 1; transform: translateY(-2px) scale(1.08); }
+  34%  { opacity: 1; transform: translateY(-5px) scale(1.0); }
+  76%  { opacity: 1; transform: translateY(-10px) scale(1.0); }
+  100% { opacity: 0; transform: translateY(-20px) scale(0.96); }
+}
+@keyframes fxWordFadeOnly {
+  0%   { opacity: 0; }
+  18%  { opacity: 1; }
+  78%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Exact Mood Gradient Palette (Section 9) */
+.fx-fill.fb-good      { background-image: linear-gradient(180deg, #4ade80 0%, #16a34a 58%, #15803d 100%); }
+.fx-fill.fb-great     { background-image: linear-gradient(180deg, #38bdf8 0%, #0284c7 58%, #0369a1 100%); }
+.fx-fill.fb-excellent { background-image: linear-gradient(180deg, #c084fc 0%, #9333ea 58%, #6d28d9 100%); }
+.fx-fill.fb-awesome   { background-image: linear-gradient(180deg, #facc15 0%, #f97316 54%, #ea580c 100%); }
+.fx-fill.fb-amazing   { background-image: linear-gradient(180deg, #f472b6 0%, #db2777 52%, #7e22ce 100%); }
+.fx-fill.fb-fantastic { background-image: linear-gradient(180deg, #fde047 0%, #f97316 48%, #ec4899 100%); }
+.fx-fill.fb-perfect,
+.fx-fill.fb-welldone,
+.fx-fill.fb-wow       { background-image: linear-gradient(180deg, #fef08a 0%, #f59e0b 54%, #b45309 100%); }
+.fx-fill.fb-oops      { background-image: linear-gradient(180deg, #fdba74 0%, #f97316 54%, #c2410c 100%); }
+.fx-fill.fb-hmm       { background-image: linear-gradient(180deg, #7dd3fc 0%, #0ea5e9 56%, #0369a1 100%); }
+.fx-fill.fb-zzz       { background-image: linear-gradient(180deg, #c4b5fd 0%, #8b5cf6 56%, #6d28d9 100%); }
+.fx-fill.fb-grrr      { background-image: linear-gradient(180deg, #fb7185 0%, #ef4444 52%, #b91c1c 100%); }
+.fx-fill.fb-aha       { background-image: linear-gradient(180deg, #fde047 0%, #eab308 54%, #a16207 100%); }
+.fx-fill.fb-tryagain  { background-image: linear-gradient(180deg, #60a5fa 0%, #2563eb 56%, #1d4ed8 100%); }
+
+/* Subtle Star Sparkles for High Combo (Combo 3+, Perfect, Wow) */
+.fx-star {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  animation: fxStarTwinkle 0.9s ease-out forwards;
+}
+body.reduce-motion .fx-star { display: none !important; }
+@keyframes fxStarTwinkle {
+  0%   { opacity: 0; transform: scale(0.3) rotate(0deg); }
+  30%  { opacity: 1; transform: scale(1.15) rotate(25deg); }
+  100% { opacity: 0; transform: scale(0.4) translateY(-14px) rotate(65deg); }
+}
+
+/* ---------- 6. RESULT SCREENS REFINEMENT (12, 13, 14, 15) ---------- */
+.tp-win-stage {
+  min-height: 228px !important;
+  max-height: 288px !important;
+}
+.tp-go-stage {
+  min-height: 232px !important;
+}
+.tp-chest-hero {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  min-height: 196px;
+}
+.tp-chest-iza-wrap {
+  position: relative;
+  z-index: 3;
+  margin-bottom: 6px;
+  margin-right: -12px;
+  filter: drop-shadow(0 6px 10px rgba(8, 34, 62, 0.32));
+}
+
+/* ============================================================
+   COZY TILE MATCH V4 — PHASE 2.3 FINAL VISUAL & FUNCTIONAL POLISH
+   01. Adventure Map Redesign (Winding Island Trail, 4 Node States,
+       Unobstructed Official IZA, Hidden Native Scrollbars)
+   02. Global Typography Refinement
+   03. Global Graphic Aspect Ratio Lock (ZERO Stretched Buttons/Sprites!)
+   04. Settings Difficulty Selector (7 Original Brief Levels)
+   05. Premium Game Feedback Polish
+   ============================================================ */
+
+/* ---------- 00. HIDE UGLY NATIVE SCROLLBARS (TOUCH + WHEEL + DRAG STILL WORK!) ---------- */
+.tp-map-scroll,
+.tp-scroll-area,
+.tp-wood-panel,
+.tp-cream-panel {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+  -webkit-overflow-scrolling: touch;
+}
+.tp-map-scroll::-webkit-scrollbar,
+.tp-scroll-area::-webkit-scrollbar,
+.tp-wood-panel::-webkit-scrollbar,
+.tp-cream-panel::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* ---------- 03. GLOBAL GRAPHIC ASPECT RATIO LOCK (PERMANENT RULE) ----------
+   Intrinsic sprite ratios from assets/atlas.json:
+   - ui.green   : 488 x 164 (2.9756 : 1)
+   - ui.purple  : 490 x 164 (2.9878 : 1)
+   - ui.cyan    : 488 x 150 (3.2533 : 1)
+   - ui.orange  : 492 x 151 (3.2583 : 1)
+   - ui.red     : 490 x 156 (3.1410 : 1)
+   - ui.plaque  : 487 x 217 (2.2442 : 1)
+   - ui.tray7   : 492 x 161 (3.0559 : 1)
+   - logo.logo  : 1556 x 630 (2.4698 : 1)
+   --------------------------------------------------------------------------- */
+.asset-pill-btn {
+  height: auto !important;
+  margin-left: auto;
+  margin-right: auto;
+  flex-shrink: 0;
+}
+.asset-pill-btn:has([data-spr="ui.green"]) {
+  aspect-ratio: 488 / 164;
+}
+.asset-pill-btn:has([data-spr="ui.purple"]) {
+  aspect-ratio: 490 / 164;
+}
+.asset-pill-btn:has([data-spr="ui.cyan"]) {
+  aspect-ratio: 488 / 150;
+}
+.asset-pill-btn:has([data-spr="ui.orange"]) {
+  aspect-ratio: 492 / 151;
+}
+.asset-pill-btn:has([data-spr="ui.red"]) {
+  aspect-ratio: 490 / 156;
+}
+
+/* Hero Primary Leaf/Purple Buttons (PLAY, Next Level, Play Level, Try Again, Claim, Continue, Save) */
+.asset-pill-btn.home-play-btn {
+  width: min(68%, 228px) !important;
+  height: auto !important;
+  font-size: clamp(1.18rem, 4.6vw, 1.48rem) !important;
+}
+#btn-play.home-play-btn {
+  width: min(64%, 224px) !important;
+  font-size: clamp(1.52rem, 5.5vw, 1.88rem) !important;
+}
+#btn-go-retry.tp-try-again-hero {
+  width: min(68%, 234px) !important;
+  height: auto !important;
+  font-size: clamp(1.26rem, 4.8vw, 1.54rem) !important;
+}
+#btn-next-level.home-play-btn,
+#btn-map-play-current.home-play-btn,
+#btn-claim-daily.home-play-btn,
+#btn-claim-chest.home-play-btn,
+#btn-close-league-up.home-play-btn,
+#btn-save-profile.home-play-btn,
+#btn-close-race.home-play-btn {
+  width: min(68%, 226px) !important;
+  height: auto !important;
+  font-size: clamp(1.12rem, 4.3vw, 1.38rem) !important;
+}
+
+/* Brain Challenge Button on Home (exact 490/164 aspect ratio — ZERO stretch, ZERO truncation!) */
+.asset-pill-btn.home-brain-btn {
+  width: min(76%, 248px) !important;
+  height: auto !important;
+  font-size: clamp(0.78rem, 2.85vw, 0.88rem) !important;
+}
+.home-brain-btn .asset-pill-inner {
+  gap: 5px;
+  padding: 0 11px;
+}
+.home-brain-btn .asset-pill-inner > .spr {
+  width: 26px !important;
+  height: 26px !important;
+}
+.home-brain-btn .asset-pill-inner > span:not(.spr) {
+  overflow: visible;
+  text-overflow: clip;
+}
+.home-brain-btn .daily-new-tag {
+  font-size: 0.6rem;
+  padding: 1.5px 6px;
+  flex-shrink: 0;
+}
+
+/* 2-Column Sub-Pill Buttons (Adventure Map / Level Race, Replay / Home, Undo / Shuffle) */
+.home-two-col,
+.tp-two-col-pills {
+  width: 100%;
+  max-width: 356px;
+  margin-left: auto;
+  margin-right: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  align-items: center;
+  justify-items: center;
+}
+.asset-pill-btn.home-sub-pill {
+  width: 100% !important;
+  max-width: 172px !important;
+  height: auto !important;
+  font-size: clamp(0.84rem, 2.9vw, 0.96rem) !important;
+}
+.asset-pill-btn.home-sub-pill .asset-pill-inner {
+  gap: 6px;
+  padding: 0 10px;
+}
+/* Ensure Game Over Shuffle (ui.green) matches Undo (ui.cyan) height without distorting either */
+#btn-go-shuffle.home-sub-pill {
+  width: 92% !important;
+  max-width: 158px !important;
+}
+
+/* Text & Icon separation inside asset pill buttons */
+.asset-pill-inner {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  padding: 0 14px;
+  white-space: nowrap;
+}
+.asset-pill-inner > .spr {
+  flex-shrink: 0;
+}
+.asset-pill-inner > span:not(.spr) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.home-sub-pill .asset-pill-inner {
+  white-space: normal;
+  line-height: 1.08;
+}
+.home-sub-pill .asset-pill-inner > span:not(.spr) {
+  white-space: normal;
+}
+
+/* Aspect Ratio Lock on Logo, Wooden Plaque, Tray & All Sprite Icons (Height-Safe across 640px–1080px!) */
+.logo-img-wrap {
+  width: min(64%, calc(var(--app-h, 100dvh) * 0.275), 252px) !important;
+}
+.home-logo-wrap .home-logo-spr {
+  aspect-ratio: 1556 / 630;
+  height: auto !important;
+}
+.wood-plaque-btn {
+  width: min(86%, calc(var(--app-h, 100dvh) * 0.345), 290px) !important;
+  aspect-ratio: 487 / 217;
+  height: auto !important;
+  margin: -16px 0 -8px !important;
+}
+.wood-plaque-bg {
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+.wood-plaque-content {
+  width: 74% !important;
+  height: 52% !important;
+  margin-top: 9% !important;
+  gap: 4px !important;
+}
+.wood-plaque-content .avatar-circle {
+  width: clamp(32px, 4.4vh, 38px) !important;
+  height: clamp(32px, 4.4vh, 38px) !important;
+}
+.wood-plaque-content .plaque-name-row {
+  font-size: clamp(0.76rem, 1.85vh, 0.84rem) !important;
+}
+.wood-plaque-content .plaque-sub-row {
+  font-size: clamp(0.68rem, 1.65vh, 0.74rem) !important;
+}
+.wood-plaque-content .plaque-right {
+  font-size: clamp(0.76rem, 1.85vh, 0.84rem) !important;
+}
+.home-actions-stack {
+  width: 100%;
+  align-items: center;
+  gap: clamp(3px, 0.65vh, 6px) !important;
+}
+#btn-play.home-play-btn {
+  width: min(58%, calc(var(--app-h, 100dvh) * 0.24), 214px) !important;
+  font-size: clamp(1.3rem, 3.5vh, 1.8rem) !important;
+}
+#btn-brain-challenge.home-brain-btn {
+  width: min(76%, calc(var(--app-h, 100dvh) * 0.302), 248px) !important;
+  font-size: clamp(0.70rem, 1.72vh, 0.85rem) !important;
+}
+#btn-brain-challenge .asset-pill-inner {
+  gap: 4px !important;
+  padding: 0 10px !important;
+}
+#btn-brain-challenge .daily-new-tag {
+  font-size: 0.54rem !important;
+  padding: 1.5px 5px !important;
+}
+.home-two-col {
+  max-width: min(94%, calc(var(--app-h, 100dvh) * 0.43), 344px) !important;
+  gap: 7px !important;
+}
+.home-two-col .asset-pill-btn.home-sub-pill {
+  width: 100% !important;
+  max-width: min(168px, calc(var(--app-h, 100dvh) * 0.205)) !important;
+  font-size: clamp(0.76rem, 1.95vh, 0.94rem) !important;
+}
+.home-two-col .home-sub-pill .spr.circle {
+  width: clamp(26px, 3.8vh, 33px) !important;
+  height: clamp(26px, 3.8vh, 33px) !important;
+}
+/* Height-adaptive Home IZA stage so Adventure Map & Level Race NEVER clip behind bottom dock */
+.home-pico-stage {
+  flex: 1 1 auto !important;
+  min-height: 108px !important;
+  max-height: min(210px, calc(var(--app-h, 100dvh) * 0.24)) !important;
+}
+@media (max-height: 790px) {
+  .home-main-col {
+    padding-bottom: 2px !important;
+    gap: 1px !important;
+  }
+  .home-score-pill {
+    padding: 2px 12px !important;
+    font-size: 0.84rem !important;
+  }
+  .home-wood-dock {
+    padding: 5px 6px max(5px, var(--safe-bottom)) !important;
+    gap: 5px !important;
+  }
+  .dock-nav-card {
+    padding: 5px 2px 4px !important;
+  }
+  .dock-nav-card .spr.circle {
+    width: 38px !important;
+    height: 38px !important;
+  }
+  .dock-nav-label {
+    font-size: 0.72rem !important;
+  }
+}
+
+/* ---------- 01. ADVENTURE MAP REDESIGN (MASTER DESIGN MATCH) ---------- */
+#modal-levels .tp-frame {
+  padding: 0 !important;
+  gap: 0 !important;
+  justify-content: flex-start !important;
+  background-color: #0e6ca6;
+  background-size: cover !important;
+  background-position: center top !important;
+}
+#modal-levels .tp-frame::before {
+  display: none !important;
+}
+
+.tp-map-top-overlay {
+  position: relative;
+  z-index: 20;
+  width: 100%;
+  padding: max(8px, var(--safe-top)) 12px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(180deg, rgba(6, 48, 92, 0.56) 0%, rgba(6, 48, 92, 0.16) 76%, transparent 100%);
+  pointer-events: none;
+}
+.tp-map-top-overlay > * {
+  pointer-events: auto;
+}
+
+.tp-map-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.tp-map-hibiscus {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 3px 5px rgba(10, 32, 60, 0.44));
+}
+
+#modal-levels .tp-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.64rem, 6.4vw, 2.04rem);
+  font-weight: 900;
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: #ffd84a !important;
+  -webkit-text-fill-color: #ffd84a !important;
+  -webkit-text-stroke: 2.2px #104986 !important;
+  paint-order: stroke fill;
+  text-shadow: 0 3px 0 #0a3464, 0 6px 14px rgba(5, 24, 52, 0.52) !important;
+}
+
+#modal-levels .tp-map-world-bar {
+  width: 100%;
+  max-width: 368px;
+  padding: 3px 5px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #32beff 0%, #0778c9 54%, #0459a0 100%);
+  border: 2.5px solid #e4f6ff;
+  box-shadow: 0 4px 0 rgba(4, 46, 92, 0.68), 0 8px 16px rgba(4, 34, 68, 0.38), inset 0 2px 3px rgba(255, 255, 255, 0.5);
+  color: #ffffff;
+  font-family: var(--font-ui);
+  font-weight: 900;
+  font-size: clamp(0.86rem, 3.4vw, 1rem);
+  text-shadow: 0 1.5px 2px rgba(4, 32, 68, 0.68);
+}
+#modal-levels .tp-map-world-bar .map-nav-btn {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  min-height: 38px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  background: linear-gradient(180deg, #56d1ff 0%, #0284c7 100%);
+  box-shadow: 0 2px 5px rgba(4, 34, 68, 0.38), inset 0 2px 3px rgba(255, 255, 255, 0.55);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.14s ease;
+}
+#modal-levels .tp-map-world-bar .map-nav-btn:active {
+  transform: scale(0.92);
+}
+#modal-levels .tp-map-world-bar .map-nav-btn:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+/* Full-Bleed Scrollable Interactive Island Canvas (ZERO border, ZERO white scrollbar!) */
+#modal-levels .tp-map-scroll {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  background-size: cover !important;
+  background-position: center top !important;
+  background-attachment: local !important;
+  cursor: grab;
+  z-index: 1;
+}
+#modal-levels .tp-map-scroll.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.tp-map-canvas {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 86px 0 28px;
+  overflow: visible;
+}
+
+/* Painted 941x1672 World Chapter Stage (Exact Intrinsic Aspect Ratio — ZERO Stretch!) */
+.tp-map-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 941 / 1672;
+  flex-shrink: 0;
+  overflow: visible;
+  isolation: isolate;
+}
+.tp-map-stage + .tp-map-stage {
+  box-shadow: 0 -10px 24px rgba(4, 24, 48, 0.42);
+}
+.tp-map-stage-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.tp-map-stage-seam {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, -50%);
+  z-index: 12;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(16, 62, 114, 0.90) 0%, rgba(8, 38, 76, 0.94) 100%);
+  border: 1.5px solid rgba(255, 244, 200, 0.85);
+  color: #fff6d6;
+  font-family: var(--font-ui);
+  font-size: 0.70rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 3px 8px rgba(4, 18, 36, 0.45);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* 4-State Circular Jewel Level Buttons (Real Sliced PNG Assets — Exact 1:1 Aspect Ratio) */
+.tp-map-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 58px;
+  height: 58px;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 7;
+  padding: 0;
+  touch-action: manipulation;
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.15s ease;
+  filter: drop-shadow(0 5px 7px rgba(6, 20, 38, 0.56));
+}
+.tp-map-node:active {
+  transform: translate(-50%, -46%) scale(0.92);
+}
+.tp-map-node-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.tp-map-node-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  margin-top: -1px;
+}
+.tp-map-node-num {
+  font-family: var(--font-num);
+  font-weight: 900;
+  font-size: 1.24rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-shadow:
+    0 2px 0 rgba(12, 34, 52, 0.72),
+    0 0 6px rgba(10, 28, 46, 0.45);
+}
+.tp-map-node.lv-3digit .tp-map-node-num {
+  font-size: 1.02rem;
+}
+.tp-map-node-stars {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  margin-top: 1px;
+  filter: drop-shadow(0 1px 2px rgba(8, 22, 38, 0.68));
+}
+
+/* State 1: Completed (Emerald Jewel PNG + 3 Golden Stars) */
+.tp-map-node.state-completed .tp-map-node-num {
+  color: #ffffff;
+  text-shadow: 0 2px 0 #0c581e, 0 0 6px rgba(8, 56, 20, 0.52);
+}
+
+/* State 2: Current Active Level (Radiant Golden Jewel PNG + Warm Sunburst Aura) */
+.tp-map-node.state-current {
+  width: 68px;
+  height: 68px;
+  z-index: 10;
+  filter: drop-shadow(0 0 14px rgba(254, 240, 138, 0.96)) drop-shadow(0 6px 10px rgba(32, 16, 4, 0.54));
+  animation: mapCurrentPulse 2.3s ease-in-out infinite;
+}
+.tp-map-node.state-current .tp-map-node-num {
+  font-size: 1.44rem;
+  color: #fffef5;
+  -webkit-text-stroke: 1.2px #7c2d12;
+  paint-order: stroke fill;
+  text-shadow: 0 2px 0 #7c2d12, 0 3px 6px rgba(88, 34, 4, 0.62);
+}
+.tp-map-node.state-current.lv-3digit .tp-map-node-num {
+  font-size: 1.16rem;
+}
+body.reduce-motion .tp-map-node.state-current {
+  animation: none !important;
+}
+@keyframes mapCurrentPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1.00); filter: drop-shadow(0 0 12px rgba(254, 240, 138, 0.88)) drop-shadow(0 6px 10px rgba(32, 16, 4, 0.54)); }
+  50%      { transform: translate(-50%, -50%) scale(1.06); filter: drop-shadow(0 0 22px rgba(254, 240, 138, 1.00)) drop-shadow(0 7px 12px rgba(32, 16, 4, 0.58)); }
+}
+
+/* State 3: Unlocked Playable (Sky-Blue Jewel PNG) */
+.tp-map-node.state-unlocked .tp-map-node-num {
+  color: #ffffff;
+  text-shadow: 0 2px 0 #074785, 0 0 6px rgba(6, 42, 86, 0.52);
+}
+
+/* State 4: Locked (Metallic Slate Jewel with Painted Silver Padlock — Clean Number Pill Below!) */
+.tp-map-node.state-locked {
+  width: 54px;
+  height: 54px;
+  cursor: default;
+  filter: drop-shadow(0 4px 6px rgba(6, 18, 34, 0.52));
+}
+.tp-map-node.state-locked:active {
+  transform: translate(-50%, -50%);
+}
+.tp-map-node-lock-num {
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+  border: 1.5px solid #cbd5e1;
+  color: #f1f5f9;
+  font-family: var(--font-num);
+  font-weight: 900;
+  font-size: 0.68rem;
+  line-height: 1.15;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.42);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* Explorer IZA on Adventure Map (4 Official Adventure Edition Poses — Exact Aspect Ratio, ZERO Overlap!) */
+.tp-map-iza-actor {
+  position: absolute;
+  transform: translate(-50%, -74%);
+  z-index: 25;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+.tp-map-iza-img {
+  display: block;
+  height: 84px;
+  width: auto;
+  max-width: 96px;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 8px rgba(6, 20, 38, 0.52));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.tp-map-iza-shadow {
+  width: 48px;
+  height: 11px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(16, 10, 4, 0.62) 0%, transparent 76%);
+}
+
+/* World-Specific Painted Signpost (Real Sliced PNGs sign_01..sign_10 — Exact Intrinsic Aspect Ratio!) */
+.tp-map-signpost {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 132px;
+  z-index: 9;
+  pointer-events: none;
+}
+.tp-map-sign-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 8px rgba(4, 18, 36, 0.54));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.tp-map-sign-text {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fffdf4;
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-shadow:
+    0 1.5px 2px rgba(20, 8, 2, 0.96),
+    0 0 4px rgba(10, 4, 2, 0.72);
+  overflow: hidden;
+  word-break: break-word;
+  padding: 0 2px;
+}
+
+/* Treasure Chest Marker Every 10th Level */
+.tp-map-chest-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 8;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 7px rgba(8, 28, 52, 0.52));
+}
+
+/* Bottom Overlay Play Current Level Button (Floating Cleanly Over Bottom Vignette) */
+.tp-map-bottom-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  padding: 16px 12px max(12px, var(--safe-bottom));
+  display: flex;
+  justify-content: center;
+  background: linear-gradient(0deg, rgba(6, 32, 56, 0.82) 0%, rgba(6, 32, 56, 0.42) 52%, transparent 100%);
+  pointer-events: none;
+}
+.tp-map-bottom-overlay > * {
+  pointer-events: auto;
+}
+
+/* ---------- 04. SETTINGS DIFFICULTY SELECTOR (7 ORIGINAL BRIEF LEVELS) ---------- */
+.tp-set-diff-card {
+  width: 100%;
+  background: linear-gradient(180deg, #f8fcff 0%, #ebf5fd 100%);
+  border: 2px solid #cbe2f5;
+  border-radius: 16px;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.tp-set-diff-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: var(--font-ui);
+  font-weight: 900;
+  font-size: 0.9rem;
+  color: var(--tp-ink-deep);
+}
+.tp-set-diff-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+.tp-diff-chip {
+  min-height: 44px;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  padding: 4px 4px;
+  color: #ffffff;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 900;
+  line-height: 1.15;
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2.5px 0 rgba(10, 34, 62, 0.24);
+  opacity: 0.78;
+  transition: transform 0.14s ease, opacity 0.14s ease, box-shadow 0.14s ease;
+}
+.tp-diff-chip:active { transform: scale(0.95); }
+.tp-diff-chip.active {
+  opacity: 1;
+  transform: translateY(-1px) scale(1.03);
+  border-color: #fde047;
+  box-shadow: 0 0 0 2.5px #0284c7, 0 4px 10px rgba(2, 132, 199, 0.36);
+}
+.tp-diff-chip.chip-easy      { background: linear-gradient(180deg, #4ade80, #16a34a); }
+.tp-diff-chip.chip-normal    { background: linear-gradient(180deg, #38bdf8, #0284c7); }
+.tp-diff-chip.chip-hard      { background: linear-gradient(180deg, #fb923c, #ea580c); }
+.tp-diff-chip.chip-expert    { background: linear-gradient(180deg, #c084fc, #7c3aed); }
+.tp-diff-chip.chip-master    { background: linear-gradient(180deg, #f472b6, #db2777); }
+.tp-diff-chip.chip-genius    { background: linear-gradient(180deg, #2dd4bf, #0d9488); }
+.tp-diff-chip.chip-legendary { background: linear-gradient(180deg, #fb7185, #be123c); grid-column: span 2; }
+
+.tp-set-diff-info {
+  background: #ffffff;
+  border: 1.5px solid #d4e6f5;
+  border-radius: 11px;
+  padding: 6px 9px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.tp-set-diff-desc {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #1e4772;
+  line-height: 1.3;
+  flex: 1;
+  min-width: 0;
+}
+.tp-set-diff-play {
+  min-height: 44px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 2px solid #ffffff;
+  background: linear-gradient(180deg, #4ade80, #16a34a);
+  color: #ffffff;
+  font-family: var(--font-ui);
+  font-size: 0.76rem;
+  font-weight: 900;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #15803d;
+  flex-shrink: 0;
+}
+.tp-set-diff-play:active { transform: translateY(1px) scale(0.96); }
+.tp-set-diff-note {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #537494;
+  line-height: 1.28;
+}
+
+/* Brain Challenge Selected Badge */
+.brain-pill-row.is-selected {
+  box-shadow: 0 0 0 3px #fde047, 0 5px 14px rgba(8, 34, 62, 0.32) !important;
+}
+
+/* ---------- 05. PREMIUM GAME FEEDBACK REFINEMENT (THIN OUTLINE, SOFT 3D DEPTH) ---------- */
+.fx-word {
+  font-family: var(--font-display) !important;
+  font-size: clamp(1.76rem, 7vw, 2.24rem);
+  letter-spacing: 0.025em;
+}
+.fx-outline {
+  -webkit-text-stroke: 4.2px #ffffff !important;
+  text-shadow:
+    0 2.5px 0 rgba(16, 54, 108, 0.78),
+    0 6px 14px rgba(10, 36, 76, 0.30) !important;
+}
+.fx-word.fx-near-iza .fx-outline {
+  -webkit-text-stroke: 3.4px #ffffff !important;
+  text-shadow:
+    0 2px 0 rgba(16, 54, 108, 0.76),
+    0 4px 10px rgba(10, 36, 76, 0.28) !important;
+}
+
+/* ============================================================
+   COZY TILE MATCH V4 — PHASE 2.4: SMART AUTO FINISH & VICTORY BONUS
+   01. AUTO CLEAR! Banner & Locked Input State
+   02. Auto-Match Glow & Golden Score Particle Flight
+   03. IZA VICTORY BLAST Overlay (Cartoon Starburst, Sparkles, Fireworks)
+   04. Animated Victory Bonus Top-Up & Compact Level Complete Breakdown
+   05. Reduce Motion Accessibility Overrides
+   ============================================================ */
+
+/* Dim booster bar gently while Auto Finish runs so player clearly sees input lock */
+body.auto-finish-running .booster-bar {
+  opacity: 0.52;
+  pointer-events: none;
+  filter: saturate(0.75);
+  transition: opacity 0.22s ease;
+}
+body.auto-finish-running #board-stage {
+  pointer-events: none;
+}
+
+/* ---------- 01. AUTO CLEAR! BANNER ---------- */
+#auto-clear-banner {
+  position: fixed;
+  left: 50%;
+  top: 44%;
+  transform: translate(-50%, -50%) scale(0.72);
+  z-index: 3800;
+  pointer-events: none;
+  opacity: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-align: center;
+}
+#auto-clear-banner.show {
+  display: flex;
+  animation: autoClearPop 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+#auto-clear-banner.persist-hold {
+  display: flex;
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  animation: none;
+}
+@keyframes autoClearPop {
+  0%   { opacity: 0; transform: translate(-50%, -44%) scale(0.68); }
+  20%  { opacity: 1; transform: translate(-50%, -50%) scale(1.10); }
+  36%  { opacity: 1; transform: translate(-50%, -50%) scale(1.00); }
+  80%  { opacity: 1; transform: translate(-50%, -52%) scale(1.02); }
+  100% { opacity: 0; transform: translate(-50%, -58%) scale(0.95); }
+}
+.auto-clear-ribbon {
+  position: relative;
+  padding: 10px 28px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fff59d 0%, #fbbf24 48%, #f59e0b 100%);
+  border: 3.5px solid #ffffff;
+  box-shadow:
+    0 6px 0 #b45309,
+    0 0 28px 6px rgba(253, 224, 71, 0.78),
+    0 14px 28px rgba(8, 32, 64, 0.44);
+}
+.auto-clear-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.82rem, 7.6vw, 2.38rem);
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  -webkit-text-stroke: 2px #7c2d12;
+  paint-order: stroke fill;
+  text-shadow: 0 3px 0 #7c2d12, 0 5px 10px rgba(0, 0, 0, 0.32);
+  white-space: nowrap;
+}
+
+/* ---------- 02. AUTO-MATCH GOLDEN GLOW & SCORE ORB PARTICLES ---------- */
+.dock-tile.auto-glow {
+  box-shadow:
+    0 0 0 3px #fde047,
+    0 0 18px 5px rgba(253, 224, 71, 0.92),
+    0 4px 0 #b45309 !important;
+  filter: brightness(1.12);
+}
+
+.score-orb-fly {
+  position: fixed;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #ffffff 0%, #fef08a 42%, #f59e0b 100%);
+  box-shadow: 0 0 10px 3px rgba(253, 224, 71, 0.88);
+  pointer-events: none;
+  z-index: 4450;
+  will-change: transform, opacity;
+}
+
+.hud-score-bump {
+  animation: hudScoreBump 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes hudScoreBump {
+  0%   { transform: scale(1); }
+  45%  { transform: scale(1.24); color: #fef08a; }
+  100% { transform: scale(1); }
+}
+
+/* ---------- 03. IZA VICTORY BLAST CELEBRATION OVERLAY ---------- */
+#victory-blast-overlay {
+  position: fixed;
+  top: calc(var(--safe-top, 0px) + 58px);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 4200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 40%, rgba(254, 240, 138, 0.28) 0%, rgba(12, 62, 114, 0.64) 72%, rgba(6, 30, 62, 0.78) 100%);
+  backdrop-filter: blur(3px);
+  cursor: pointer;
+  touch-action: manipulation;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+#victory-blast-overlay.open {
+  display: flex;
+  opacity: 1;
+}
+.vb-frame {
+  position: relative;
+  width: var(--app-w, min(100vw, calc(100dvh * 9 / 16)));
+  max-width: 100vw;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px max(26px, calc(var(--safe-bottom) + 18px));
+  gap: 10px;
+  overflow: hidden;
+}
+
+/* Cartoon Golden Sunburst Behind Champion IZA */
+.vb-sunburst {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  width: 340px;
+  height: 340px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(
+      from 0deg,
+      rgba(254, 240, 138, 0.44) 0deg 14deg,
+      rgba(254, 240, 138, 0.0) 14deg 30deg
+    );
+  -webkit-mask-image: radial-gradient(circle, #000 0%, #000 44%, transparent 74%);
+  mask-image: radial-gradient(circle, #000 0%, #000 44%, transparent 74%);
+  pointer-events: none;
+  z-index: 1;
+  animation: vbRaysSpin 14s linear infinite;
+}
+@keyframes vbRaysSpin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.vb-particles-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+}
+.vb-star-burst {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: vbBurstFly var(--dur, 1.1s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes vbBurstFly {
+  0%   { opacity: 0; transform: translate(0, 0) scale(0.35) rotate(0deg); }
+  16%  { opacity: 1; transform: translate(calc(var(--dx) * 0.35), calc(var(--dy) * 0.35)) scale(1.18) rotate(90deg); }
+  72%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.55) rotate(240deg); }
+}
+
+.vb-praise-slot {
+  position: relative;
+  z-index: 6;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vb-iza-stage {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: vbIzaRise 0.56s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+@keyframes vbIzaRise {
+  0%   { opacity: 0; transform: translateY(28px) scale(0.76); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.vb-iza-stage .pico-sprite {
+  filter: drop-shadow(0 12px 20px rgba(8, 28, 56, 0.45));
+}
+.vb-iza-shadow {
+  width: 118px;
+  height: 18px;
+  margin-top: -10px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(18, 12, 4, 0.52) 0%, transparent 74%);
+}
+
+/* Victory Bonus Top-Up Card (Stage 4) */
+.vb-bonus-card {
+  position: relative;
+  z-index: 6;
+  width: min(88%, 316px);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(238, 248, 255, 0.96) 100%);
+  border: 3px solid #fde047;
+  border-radius: 24px;
+  padding: 12px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  box-shadow:
+    0 6px 0 #d97706,
+    0 0 26px rgba(253, 224, 71, 0.62),
+    0 14px 28px rgba(6, 28, 58, 0.42);
+  opacity: 0;
+  transform: translateY(16px) scale(0.92);
+  transition: opacity 0.34s ease, transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.vb-bonus-card.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.vb-bonus-kicker {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.12rem;
+  letter-spacing: 0.05em;
+  color: #d97706;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+.vb-bonus-amount {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.1rem, 8.6vw, 2.7rem);
+  line-height: 1.02;
+  background: linear-gradient(180deg, #fde047 0%, #f59e0b 55%, #d97706 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2.5px 0 rgba(124, 45, 18, 0.65));
+  animation: vbBonusPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes vbBonusPop {
+  0%   { transform: scale(0.7); }
+  55%  { transform: scale(1.14); }
+  100% { transform: scale(1); }
+}
+.vb-score-meter {
+  width: 100%;
+  background: linear-gradient(180deg, #eff8ff 0%, #e0f2fe 100%);
+  border: 2px solid #bae6fd;
+  border-radius: 14px;
+  padding: 7px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.vb-score-meter-lbl {
+  font-family: var(--font-ui);
+  font-weight: 900;
+  font-size: 0.86rem;
+  color: #164878;
+}
+.vb-score-meter-val {
+  font-family: var(--font-num);
+  font-weight: 900;
+  font-size: 1.38rem;
+  font-variant-numeric: tabular-nums;
+  color: #0369a1;
+  transition: transform 0.14s ease;
+}
+.vb-score-meter-val.counting {
+  color: #b45309;
+  transform: scale(1.08);
+}
+.vb-skip-hint {
+  position: absolute;
+  bottom: max(18px, calc(var(--safe-bottom) + 12px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 8;
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: rgba(8, 34, 68, 0.56);
+  border: 1.5px solid rgba(255, 255, 255, 0.52);
+  color: #ffffff;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+
+/* ---------- 04. COMPACT LEVEL COMPLETE SCORE BREAKDOWN ---------- */
+.tp-win-score-breakdown {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.tp-win-mini-stat {
+  background: linear-gradient(180deg, #f8fcff 0%, #edf6fe 100%);
+  border: 1.5px solid #cde3f4;
+  border-radius: 12px;
+  padding: 5px 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  text-align: center;
+}
+.tp-win-mini-stat.is-bonus {
+  background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+  border-color: #fcd34d;
+}
+.tp-win-mini-lbl {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #466a8e;
+  line-height: 1.2;
+}
+.tp-win-mini-stat.is-bonus .tp-win-mini-lbl {
+  color: #92400e;
+}
+.tp-win-mini-val {
+  font-family: var(--font-num);
+  font-weight: 900;
+  font-size: 0.98rem;
+  color: #103761;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+.tp-win-mini-stat.is-bonus .tp-win-mini-val {
+  color: #d97706;
+}
+#modal-win .tp-set-row {
+  gap: 8px;
+}
+#modal-win #win-extra-info {
+  font-size: 0.85rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#modal-win #win-level-score {
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 5px 12px;
+  font-size: 0.86rem;
+}
+
+/* Keep top HUD non-interactive during Victory Blast and draw golden score orbs on top of overlay */
+body.victory-seq-running #game-screen .wood-top-bar {
+  pointer-events: none;
+}
+body.victory-seq-running #comp-banner {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+.score-orb-fly {
+  z-index: 4300 !important;
+}
+
+/* ---------- 05. REDUCE MOTION ACCESSIBILITY OVERRIDES ---------- */
+body.reduce-motion .vb-sunburst,
+body.reduce-motion .vb-star-burst,
+body.reduce-motion .vb-iza-stage,
+body.reduce-motion .vb-bonus-amount,
+body.reduce-motion .hud-score-bump {
+  animation: none !important;
+}
+body.reduce-motion .vb-sunburst {
+  opacity: 0.32;
+}
+body.reduce-motion #auto-clear-banner.show {
+  animation: none !important;
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* ============================================================
+   FINAL POLISH — NEW YEAR GIFT EDITION
+   1. Expanded Wooden Profile Plaque (Zero Clipping / Zero Flower Overlap)
+   2. Smart Play Button (PLAY · Lv. X / เล่น · ด่าน X)
+   3. Living Mascot IZA on Home Branch (Grounded Feet, Idle, Rest, Sleep Zzz)
+   4. Top-Right 48x48 How to Play (?) Button & 7-Step Visual Tutorial
+   5. Creator Signature (Created with Love by KIM, Inspired by IZA)
+   ============================================================ */
+
+/* Top-Right 48x48 Glossy How to Play (?) Button on Home Screen */
+.home-help-btn {
+  position: absolute;
+  top: max(10px, var(--safe-top));
+  right: 10px;
+  z-index: 30;
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
+  border-radius: 50%;
+  border: 2.5px solid #ffffff;
+  background: linear-gradient(180deg, #56d1ff 0%, #0284c7 62%, #0369a1 100%);
+  box-shadow:
+    0 4px 0 rgba(5, 48, 92, 0.72),
+    0 7px 14px rgba(5, 32, 66, 0.38),
+    inset 0 2px 4px rgba(255, 255, 255, 0.65);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 900;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-shadow: 0 2px 3px rgba(4, 34, 68, 0.58);
+  touch-action: manipulation;
+  transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.14s ease;
+}
+.home-help-btn:active {
+  transform: scale(0.91);
+}
+
+/* Compact Height-Safe Home Vertical Rhythm */
+#home-screen .logo-img-wrap {
+  width: min(60%, calc(var(--app-h, 100dvh) * 0.255), 236px) !important;
+}
+#home-screen .home-pico-stage {
+  flex: 1 1 auto !important;
+  min-height: 102px !important;
+  max-height: min(194px, calc(var(--app-h, 100dvh) * 0.224)) !important;
+  margin-top: -8px !important;
+  margin-bottom: -14px !important;
+}
+
+/* 1. Expanded Wooden Profile Plaque (Exact Intrinsic Aspect Ratio 487/217 — ZERO Distortion!) */
+#home-screen .wood-plaque-btn {
+  width: min(96%, calc(var(--app-h, 100dvh) * 0.435), 366px) !important;
+  aspect-ratio: 487 / 217 !important;
+  height: auto !important;
+  margin: -14px 0 -8px !important;
+}
+#home-screen .wood-plaque-content {
+  position: relative;
+  width: 65.5% !important;
+  height: 55% !important;
+  margin-top: 9.2% !important;
+  margin-left: -4.8% !important;
+  padding: 0 2px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 5px !important;
+  overflow: visible !important;
+}
+#home-screen .wood-plaque-content .plaque-left {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  overflow: visible !important;
+}
+#home-screen .wood-plaque-content .avatar-circle {
+  width: clamp(34px, 4.7vh, 42px) !important;
+  height: clamp(34px, 4.7vh, 42px) !important;
+  flex: 0 0 auto !important;
+}
+#home-screen .wood-plaque-content .plaque-meta {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+  overflow: visible !important;
+}
+#home-screen .wood-plaque-content .plaque-name-row {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 4px !important;
+  font-family: var(--font-ui) !important;
+  font-size: clamp(0.76rem, 1.9vh, 0.88rem) !important;
+  font-weight: 900 !important;
+  color: #ffffff !important;
+  line-height: 1.12 !important;
+  overflow: visible !important;
+}
+#home-screen #home-player-name {
+  max-width: 62px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.plaque-lv-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1.5px 6px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fef08a 0%, #f59e0b 100%);
+  border: 1px solid #fffbeb;
+  color: #4a1d04 !important;
+  font-family: var(--font-num);
+  font-size: clamp(0.66rem, 1.6vh, 0.76rem);
+  font-weight: 900;
+  line-height: 1.15;
+  text-shadow: none !important;
+  box-shadow: 0 1.5px 3px rgba(32, 12, 2, 0.42);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+#home-screen .wood-plaque-content .plaque-sub-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 3px !important;
+  font-family: var(--font-ui) !important;
+  font-size: clamp(0.68rem, 1.66vh, 0.78rem) !important;
+  font-weight: 800 !important;
+  color: #f0f9ff !important;
+  white-space: nowrap !important;
+}
+#home-screen .wood-plaque-content .plaque-divider {
+  width: 1.5px !important;
+  height: 68% !important;
+  background: rgba(255, 236, 200, 0.34) !important;
+  flex: 0 0 auto !important;
+  margin: 0 1px !important;
+}
+#home-screen .wood-plaque-content .plaque-right {
+  flex: 0 0 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  padding-right: 0 !important;
+  font-family: var(--font-num) !important;
+  font-size: clamp(0.70rem, 1.72vh, 0.84rem) !important;
+  font-weight: 900 !important;
+  font-variant-numeric: tabular-nums !important;
+  color: #fffdf5 !important;
+}
+#home-screen .wood-plaque-content .currency-line {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 3.5px !important;
+  white-space: nowrap !important;
+  line-height: 1.1 !important;
+}
+#home-screen .home-score-pill {
+  padding: 4px 14px !important;
+  font-family: var(--font-ui) !important;
+  font-size: clamp(0.84rem, 2.0vh, 0.96rem) !important;
+  font-variant-numeric: tabular-nums !important;
+  gap: 6px !important;
+}
+
+/* 2. Smart Play Button (PLAY · Lv. 12 / เล่น · ด่าน 12 — Exact ui.green 488/164 Ratio!) */
+#btn-play.home-play-btn {
+  width: min(74%, calc(var(--app-h, 100dvh) * 0.305), 270px) !important;
+  aspect-ratio: 488 / 164 !important;
+  height: auto !important;
+  font-size: clamp(1.06rem, 2.75vh, 1.40rem) !important;
+}
+#btn-play .asset-pill-inner {
+  gap: 7px !important;
+  padding: 0 14px !important;
+  white-space: nowrap !important;
+}
+#btn-play .spr.circle {
+  width: clamp(34px, 4.6vh, 42px) !important;
+  height: clamp(34px, 4.6vh, 42px) !important;
+  flex-shrink: 0 !important;
+}
+#btn-play .play-smart-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+#btn-play .play-smart-sep {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fef9c3;
+  box-shadow: 0 1.5px 0 rgba(12, 82, 30, 0.85);
+  font-size: 0;
+  line-height: 0;
+  flex-shrink: 0;
+}
+#btn-play .play-smart-lv {
+  font-family: var(--font-num);
+  font-weight: 900;
+  color: #fef9c3 !important;
+  -webkit-text-stroke: 1.1px rgba(16, 92, 34, 0.82) !important;
+  paint-order: stroke fill;
+  text-shadow: 0 2px 0 rgba(12, 82, 30, 0.80) !important;
+}
+
+/* 3. Living Mascot IZA on Home Branch (Feet Firmly Grounded via transform-origin: 50% 94%) */
+#home-screen #home-pico {
+  transform-origin: 50% 94% !important;
+  will-change: transform;
+}
+#home-screen #home-pico.home-iza-living {
+  animation: homeIzaLiving 5.2s ease-in-out infinite !important;
+}
+#home-screen #home-pico.home-iza-resting {
+  animation: homeIzaResting 4.4s ease-in-out infinite !important;
+}
+#home-screen #home-pico.home-iza-sleeping {
+  animation: homeIzaSleeping 3.8s ease-in-out infinite !important;
+}
+#home-screen #home-pico.home-iza-tap-wave {
+  animation: homeIzaTapWave 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) 1 !important;
+}
+@keyframes homeIzaLiving {
+  0%, 100% { transform: translateY(0px) rotate(0deg) scale(1, 1); }
+  22%      { transform: translateY(0px) rotate(-2.2deg) scale(1.012, 0.992); }
+  48%      { transform: translateY(0px) rotate(0.4deg) scale(0.994, 1.015); }
+  74%      { transform: translateY(0px) rotate(2.4deg) scale(1.01, 0.994); }
+}
+@keyframes homeIzaResting {
+  0%, 100% { transform: translateY(2px) scale(1.015, 0.982); }
+  50%      { transform: translateY(3px) scale(1.028, 0.968); }
+}
+@keyframes homeIzaSleeping {
+  0%, 100% { transform: translateY(3px) scale(1.015, 0.98); }
+  50%      { transform: translateY(4px) scale(1.038, 0.96); }
+}
+@keyframes homeIzaTapWave {
+  0%   { transform: translateY(0px) rotate(0deg) scale(1, 1); }
+  25%  { transform: translateY(-4px) rotate(-4.5deg) scale(1.04, 0.98); }
+  55%  { transform: translateY(-2px) rotate(4.2deg) scale(0.99, 1.04); }
+  80%  { transform: translateY(0px) rotate(-1.6deg) scale(1.02, 0.99); }
+  100% { transform: translateY(0px) rotate(0deg) scale(1, 1); }
+}
+.home-iza-fx {
+  position: absolute;
+  top: -6px;
+  left: 71%;
+  transform: translateX(-50%);
+  z-index: 16;
+  pointer-events: none;
+  min-height: 26px;
+}
+.home-iza-zzz {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  font-weight: 900;
+  color: #e0f2fe;
+  -webkit-text-stroke: 2px #1e3a8a;
+  paint-order: stroke fill;
+  text-shadow: 0 3px 8px rgba(15, 23, 42, 0.55);
+  animation: homeZzzFloat 2.4s ease-in-out infinite;
+}
+.home-iza-aha {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  font-weight: 900;
+  color: #fef08a;
+  -webkit-text-stroke: 2.2px #9a3412;
+  paint-order: stroke fill;
+  text-shadow: 0 3px 10px rgba(88, 28, 4, 0.52);
+  animation: homeAhaPop 0.95s ease-out forwards;
+}
+@keyframes homeZzzFloat {
+  0%, 100% { transform: translate(0, 0) scale(0.96); opacity: 0.84; }
+  50%      { transform: translate(6px, -9px) scale(1.08); opacity: 1; }
+}
+@keyframes homeAhaPop {
+  0%   { transform: translateY(6px) scale(0.72); opacity: 0; }
+  25%  { transform: translateY(-4px) scale(1.12); opacity: 1; }
+  80%  { transform: translateY(-10px) scale(1.02); opacity: 1; }
+  100% { transform: translateY(-16px) scale(0.95); opacity: 0; }
+}
+body.reduce-motion #home-screen #home-pico,
+body.mascot-no-anim #home-screen #home-pico,
+body.reduce-motion .home-iza-zzz,
+body.reduce-motion .home-iza-aha {
+  animation: none !important;
+}
+
+/* 4. Upgraded 7-Step How to Play Modal Visual Components */
+.tut-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+.tut-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+.tut-dot.active {
+  background: #0284c7;
+  transform: scale(1.32);
+}
+.tut-tile-btn.tut-blocked-demo {
+  filter: brightness(0.64) saturate(0.72);
+  cursor: default;
+  box-shadow: 0 3px 0 #94a3b8, 0 5px 10px rgba(15, 23, 42, 0.25);
+}
+.tut-auto-card {
+  width: 100%;
+  max-width: 344px;
+  background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+  border: 2.5px solid #f59e0b;
+  border-radius: 18px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 6px 16px rgba(120, 53, 15, 0.22);
+  text-align: center;
+}
+.tut-auto-badge {
+  font-family: var(--font-display);
+  font-size: 1.48rem;
+  font-weight: 900;
+  color: #fef08a;
+  -webkit-text-stroke: 2px #9a3412;
+  paint-order: stroke fill;
+  text-shadow: 0 3px 0 #7c2d12;
+  letter-spacing: 0.03em;
+}
+.tut-auto-bonus-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+  color: #ffffff;
+  font-family: var(--font-num);
+  font-size: 0.98rem;
+  font-weight: 900;
+  box-shadow: 0 3px 0 #92400e;
+}
+.tut-obstacles-grid {
+  width: 100%;
+  max-width: 356px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+}
+.tut-obs-item {
+  background: linear-gradient(180deg, #ffffff 0%, #f1f8fe 100%);
+  border: 2px solid #bae6fd;
+  border-radius: 14px;
+  padding: 7px 8px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  text-align: left;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--tp-ink-deep);
+  line-height: 1.2;
+}
+.tut-obs-ico {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-family: var(--font-num);
+  font-weight: 900;
+  font-size: 0.9rem;
+  color: #ffffff;
+}
+.tut-nav-row {
+  width: 100%;
+  max-width: 348px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.tut-prev-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 96px;
+  height: 50px;
+  min-height: 50px;
+  padding: 0 18px !important;
+  border-radius: 999px;
+  border: 2.5px solid #e0f2fe;
+  background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+  color: #ffffff;
+  font-family: var(--font-ui);
+  font-size: 0.98rem;
+  font-weight: 900;
+  line-height: 1 !important;
+  box-shadow: 0 4px 0 #075985;
+  cursor: pointer;
+}
+.tut-prev-btn:active {
+  transform: translateY(2px);
+}
+
+/* 5. Creator Signature (Warm, Crisp, Readable Over All 10 World Backgrounds) */
+.home-credit-line {
+  width: 100%;
+  text-align: center;
+  font-family: var(--font-ui) !important;
+  font-size: clamp(0.76rem, 2.05vw, 0.84rem) !important;
+  font-weight: 700 !important;
+  color: rgba(255, 255, 255, 0.96) !important;
+  letter-spacing: 0.02em !important;
+  text-shadow:
+    0 1.5px 4px rgba(4, 22, 44, 0.90),
+    0 0 10px rgba(4, 22, 44, 0.52) !important;
+  padding: 2px 10px 3px !important;
+  flex-shrink: 0;
+  line-height: 1.24 !important;
+}
+.home-credit-line .credit-seg {
+  display: inline-block;
+  white-space: nowrap;
+}
+.home-credit-line .credit-hl {
+  color: #fef08a;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+@media (max-width: 375px) {
+  #home-screen .wood-plaque-content {
+    width: 69% !important;
+    margin-left: -3.4% !important;
+    gap: 3px !important;
+  }
+  #home-screen .wood-plaque-content .avatar-circle {
+    width: 32px !important;
+    height: 32px !important;
+  }
+  #home-screen #home-player-name {
+    min-width: 26px;
+    font-size: 0.72rem !important;
+  }
+  #home-screen .plaque-lv-badge {
+    padding: 1px 5px;
+    font-size: 0.64rem;
+  }
+  #home-screen .wood-plaque-content .plaque-sub-row {
+    font-size: 0.64rem !important;
+  }
+  #home-screen .wood-plaque-content .plaque-right {
+    font-size: 0.68rem !important;
+  }
+  .home-credit-line .credit-seg {
+    display: block;
+  }
+}
+
+/* ============================================================================
+   FINAL SETTINGS & GAMEPLAY REFINEMENT
+   - 7-Item Single-Screen Settings (No Scroll on 390x844 Normal Text Size)
+   - Dedicated Manage Game Submenu
+   - Permanent IZA Mascot & Silent Emotional Feedback Text (Lily Voice Intact!)
+   - Clear, Senior-Friendly Brain Challenge Cards
+   ============================================================================ */
+
+/* Silence all emotional/mood floating text slots (Lily MP3 Voices & Score Popups remain 100% active!) */
+#feedback-combo-slot,
+#feedback-iza-slot,
+#game-pico-speech,
+#home-iza-fx,
+#vb-praise-slot {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+/* Simplified 7-Item Settings Screen — Fits cleanly in ONE 390x844 screen with zero scroll */
+#modal-settings .tp-iza-stage {
+  min-height: 82px !important;
+  margin-bottom: -12px !important;
+}
+#modal-settings .tp-cream-panel {
+  padding: 12px 12px 10px !important;
+  display: flex;
+  flex-direction: column;
+}
+#modal-settings .tp-scroll-area {
+  gap: 8px !important;
+  padding: 2px 2px 4px !important;
+  justify-content: flex-start;
+}
+#modal-settings .tp-set-row {
+  min-height: 54px !important;
+  padding: 8px 13px !important;
+  font-size: 1rem !important;
+  font-weight: 800 !important;
+  border-radius: 16px !important;
+}
+#modal-settings .tp-set-row-btn {
+  width: 100%;
+  min-height: 54px;
+  padding: 8px 14px;
+  border-radius: 16px;
+  border: 2px solid #bfdbfe;
+  background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+  color: var(--tp-ink-deep);
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: 0 3px 0 #bae6fd, 0 4px 10px rgba(14, 116, 144, 0.10);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+#modal-settings .tp-set-row-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #bae6fd;
+}
+#modal-settings .tp-set-row-btn.is-manage {
+  border-color: #fde68a;
+  background: linear-gradient(180deg, #fffdf5 0%, #fef3c7 100%);
+  box-shadow: 0 3px 0 #fcd34d, 0 4px 10px rgba(180, 83, 9, 0.10);
+}
+#modal-settings .tp-set-row-btn.is-manage:active {
+  box-shadow: 0 1px 0 #fcd34d;
+}
+.tp-set-ico-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 5px rgba(8, 36, 68, 0.25);
+}
+.tp-set-ico-badge.ico-help {
+  background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+}
+.tp-set-ico-badge.ico-manage {
+  background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+}
+.tp-set-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(14, 116, 144, 0.12);
+  color: #0369a1;
+  font-size: 1.1rem;
+  font-weight: 900;
+  line-height: 1;
+}
+#modal-settings .tp-set-row-btn.is-manage .tp-set-chevron {
+  background: rgba(180, 83, 9, 0.14);
+  color: #92400e;
+}
+
+/* Manage Game Dedicated Submenu Modal */
+#modal-manage-game .tp-iza-stage {
+  min-height: 82px !important;
+  margin-bottom: -12px !important;
+}
+#modal-manage-game .tp-cream-panel {
+  padding: 14px 13px !important;
+}
+#modal-manage-game .tp-scroll-area {
+  gap: 11px !important;
+}
+.manage-card {
+  width: 100%;
+  background: #ffffff;
+  border: 2px solid #dbeafe;
+  border-radius: 18px;
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.06);
+}
+.manage-card-title {
+  font-family: var(--font-ui);
+  font-size: 1.02rem;
+  font-weight: 900;
+  color: var(--tp-ink-deep);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.manage-text-seg {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  width: 100%;
+}
+.manage-text-seg .tp-seg-btn {
+  min-height: 44px !important;
+  font-size: 0.92rem !important;
+  font-weight: 900 !important;
+  border-radius: 12px !important;
+  justify-content: center;
+  text-align: center;
+  padding: 6px 4px !important;
+}
+.manage-action-btn {
+  width: 100%;
+  min-height: 62px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  border: 2px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.manage-action-btn:active {
+  transform: translateY(2px);
+}
+.manage-action-btn.act-export {
+  background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%);
+  border-color: #6ee7b7;
+  box-shadow: 0 4px 0 #34d399;
+  color: #064e3b;
+}
+.manage-action-btn.act-import {
+  background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
+  border-color: #93c5fd;
+  box-shadow: 0 4px 0 #60a5fa;
+  color: #1e3a8a;
+}
+.manage-action-btn.act-new {
+  background: linear-gradient(180deg, #fff7ed 0%, #ffedd5 100%);
+  border-color: #fdba74;
+  box-shadow: 0 4px 0 #fb923c;
+  color: #7c2d12;
+}
+.manage-action-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.manage-action-label {
+  font-family: var(--font-ui);
+  font-size: 1.02rem;
+  font-weight: 900;
+  line-height: 1.2;
+}
+.manage-action-sub {
+  font-family: var(--font-ui);
+  font-size: 0.80rem;
+  font-weight: 700;
+  opacity: 0.84;
+  line-height: 1.25;
+}
+
+/* Brain Challenge Difficulty Cards — Larger, Clearer & Senior-Friendly */
+#modal-brain .brain-diff-card {
+  height: auto !important;
+  min-height: 64px !important;
+  flex-shrink: 0 !important;
+  padding: 9px 13px !important;
+  border-radius: 18px !important;
+  overflow: visible !important;
+}
+#modal-brain .brain-pill-name {
+  font-size: 1.04rem !important;
+  line-height: 1.22 !important;
+}
+#modal-brain .brain-pill-desc {
+  font-size: 0.79rem !important;
+  line-height: 1.28 !important;
+  opacity: 0.96 !important;
+  white-space: normal !important;
+}
+#modal-brain #brain-iza {
+  transform: translateX(-56px) !important;
+}
+#modal-brain .tp-cloud-bubble {
+  max-width: 152px !important;
+  font-size: 0.84rem !important;
+  padding: 7px 12px !important;
+  right: 8px !important;
+}
+#modal-brain .brain-pill-meta {
+  font-size: 0.78rem !important;
+  padding: 5px 9px !important;
+  white-space: nowrap;
+}
+
+/* ============================================================================
+   IZA OFFICIAL 10-POSE ANIMATED WEBP INTEGRATION (360x408, loop=1, 12 FPS)
+   - Zero CSS double-wobble when native Animated WebP is active
+   - Strict aspect ratio preservation & unclipped headroom for wings/trophy/bulb
+   ============================================================================ */
+.pico-sprite[data-iza-anim="webp"] {
+  animation: none !important;
+  overflow: visible !important;
+}
+.pico-sprite[data-iza-anim="webp"] img.iza-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center bottom !important;
+  transform: none !important;
+}
+#home-screen .home-pico-stage,
+.tp-iza-stage,
+.game-pico-perch,
+.game-pico-btn,
+#modal-win .tp-win-hero,
+#modal-gameover .tp-win-hero {
+  overflow: visible !important;
+}
+.game-pico-btn {
+  max-width: none !important;
+}
+
+/* ============================================================================
+   COZY TILE MATCH V4 — GLOBAL VISUAL REFINEMENT — IZA FIRST
+   "IZA IS THE HEART OF THE GAME."
+   - Heroic IZA visibility across EVERY screen (zero shrinking on sitting/sleeping)
+   - Soft luminous contrast halo behind IZA across all 10 World Backgrounds
+   - Redesigned Gameplay Perch + Wooden Tray zone (zero flex-shrink squeeze)
+   - Compacted Home hierarchy & zero-gap How to Play layout
+   - Preserves exact sprite aspect ratios, >=48px touch targets & single-screen Settings
+   ============================================================================ */
+
+/* 0. Universal Anti-Shrink & Feather-Friendly Contrast Separation */
+.pico-sprite {
+  flex-shrink: 0 !important;
+}
+.pico-sprite img.iza-img {
+  filter: drop-shadow(0 5px 10px rgba(6, 26, 54, 0.34)) drop-shadow(0 0 2px rgba(255, 255, 255, 0.24));
+}
+
+/* Soft Luminous Contrast Halo behind IZA (clean separation over bright waterfalls, dark moonlight, lava & gold!) */
+#home-screen .home-pico-stage::before,
+.game-pico-perch::before,
+.tp-iza-stage::before,
+.tp-go-stage::before,
+.tp-chest-iza-wrap::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+}
+#home-screen .home-pico-stage::before {
+  width: min(74vw, 290px);
+  height: min(62vw, 238px);
+  bottom: 14px;
+  background: radial-gradient(ellipse at center,
+    rgba(255, 252, 238, 0.56) 0%,
+    rgba(224, 244, 255, 0.28) 46%,
+    transparent 74%);
+}
+.game-pico-perch::before {
+  width: 126px;
+  height: 118px;
+  bottom: 14px;
+  background: radial-gradient(ellipse at center,
+    rgba(255, 252, 240, 0.62) 0%,
+    rgba(224, 246, 255, 0.30) 48%,
+    transparent 74%);
+}
+.tp-iza-stage::before {
+  width: 224px;
+  height: 158px;
+  bottom: 8px;
+  background: radial-gradient(ellipse at center,
+    rgba(255, 252, 240, 0.54) 0%,
+    rgba(224, 246, 255, 0.24) 48%,
+    transparent 74%);
+}
+.tp-go-stage::before {
+  width: 270px;
+  height: 230px;
+  bottom: 24px;
+  background: radial-gradient(ellipse at center,
+    rgba(224, 244, 255, 0.48) 0%,
+    rgba(125, 211, 252, 0.20) 50%,
+    transparent 74%);
+}
+.tp-chest-iza-wrap::before {
+  width: 170px;
+  height: 150px;
+  bottom: 10px;
+  background: radial-gradient(ellipse at center,
+    rgba(255, 250, 215, 0.58) 0%,
+    rgba(254, 240, 138, 0.22) 50%,
+    transparent 74%);
+}
+#home-screen .home-pico-stage > .home-branch-svg,
+.tp-iza-stage > .tp-iza-branch {
+  z-index: 2 !important;
+}
+#home-screen .home-pico-btn {
+  z-index: 4 !important;
+}
+#home-screen .pico-feet-shadow {
+  z-index: 3 !important;
+}
+
+/* 1. HOME SCREEN — IZA IS THE HEROIC CENTERPIECE */
+#home-screen .home-main {
+  gap: 3px !important;
+}
+#home-screen .logo-img-wrap {
+  width: min(54%, calc(var(--app-h, 100dvh) * 0.226), 210px) !important;
+}
+#home-screen .home-theme-pill {
+  padding: 3px 14px !important;
+  font-size: 0.84rem !important;
+  margin-top: -2px !important;
+}
+#home-screen .home-pico-stage {
+  flex: 1 1 auto !important;
+  min-height: 204px !important;
+  max-height: min(296px, calc(var(--app-h, 100dvh) * 0.345)) !important;
+  margin-top: -2px !important;
+  margin-bottom: -14px !important;
+}
+#home-screen .home-pico-btn {
+  margin-bottom: 18px !important;
+}
+#home-screen .pico-feet-shadow {
+  width: 164px !important;
+  height: 20px !important;
+  bottom: 16px !important;
+}
+
+/* Sleek Wooden Profile Plaque (Exact 487/217 Ratio, Zero Name Truncation, More Room for IZA!) */
+#home-screen .wood-plaque-btn {
+  width: min(92%, calc(var(--app-h, 100dvh) * 0.388), 348px) !important;
+  aspect-ratio: 487 / 217 !important;
+  height: auto !important;
+  margin: -11px 0 -8px !important;
+}
+#home-screen .wood-plaque-content {
+  width: 71.5% !important;
+  margin-left: -2.6% !important;
+  gap: 4px !important;
+}
+#home-screen .wood-plaque-content .avatar-circle {
+  width: clamp(30px, 4.0vh, 36px) !important;
+  height: clamp(30px, 4.0vh, 36px) !important;
+}
+#home-screen #home-player-name {
+  max-width: 84px !important;
+  font-size: clamp(0.72rem, 1.78vh, 0.84rem) !important;
+}
+#home-screen .plaque-lv-badge {
+  padding: 1px 5px !important;
+  font-size: clamp(0.62rem, 1.5vh, 0.72rem) !important;
+}
+#home-screen .wood-plaque-content .plaque-right {
+  font-size: clamp(0.68rem, 1.64vh, 0.78rem) !important;
+}
+#home-screen .home-score-pill {
+  padding: 3px 13px !important;
+  font-size: clamp(0.80rem, 1.88vh, 0.90rem) !important;
+}
+
+/* Sleek, Balanced Home Action Stack (Zero Bloat, Exact Ratios, >=48px Touch Targets!) */
+#home-screen .home-actions-stack {
+  gap: 5px !important;
+}
+#btn-play.home-play-btn {
+  width: min(63%, calc(var(--app-h, 100dvh) * 0.256), 232px) !important;
+  aspect-ratio: 488 / 164 !important;
+  font-size: clamp(1.00rem, 2.45vh, 1.26rem) !important;
+}
+#btn-play .spr.circle {
+  width: clamp(29px, 3.9vh, 35px) !important;
+  height: clamp(29px, 3.9vh, 35px) !important;
+}
+#btn-brain-challenge.home-brain-btn {
+  width: min(66%, calc(var(--app-h, 100dvh) * 0.264), 236px) !important;
+  aspect-ratio: 490 / 164 !important;
+  font-size: clamp(0.75rem, 2.5vw, 0.85rem) !important;
+}
+#btn-brain-challenge .asset-pill-inner > .spr {
+  width: 24px !important;
+  height: 24px !important;
+}
+#home-screen .home-two-col {
+  max-width: 332px !important;
+  gap: 8px !important;
+}
+#home-screen .asset-pill-btn.home-sub-pill {
+  max-width: 162px !important;
+  min-height: 48px !important;
+  font-size: clamp(0.78rem, 2.6vw, 0.88rem) !important;
+}
+#home-screen .asset-pill-btn.home-sub-pill .spr.circle {
+  width: 28px !important;
+  height: 28px !important;
+}
+.home-wood-dock {
+  padding: 5px 8px calc(6px + var(--safe-bottom)) !important;
+}
+.home-wood-dock .dock-nav-card {
+  min-height: 56px !important;
+  padding: 4px 2px !important;
+}
+.home-wood-dock .dock-nav-card .spr.circle {
+  width: 38px !important;
+  height: 38px !important;
+}
+.home-wood-dock .dock-nav-label {
+  font-size: clamp(0.76rem, 2.5vw, 0.84rem) !important;
+}
+
+/* 2. GAMEPLAY SCREEN — REDESIGNED IZA PERCH + WOODEN TRAY ZONE */
+.game-dock-zone {
+  padding: 24px 8px 6px clamp(114px, 31vw, 130px) !important;
+  min-height: clamp(118px, 14.8dvh, 136px) !important;
+  align-items: flex-end !important;
+}
+@media (max-width: 374px) {
+  .game-dock-zone {
+    padding: 22px 6px 5px 108px !important;
+    min-height: 112px !important;
+  }
+}
+.game-pico-perch {
+  left: 4px !important;
+  bottom: 0 !important;
+  width: clamp(112px, 30.5vw, 128px) !important;
+  height: clamp(128px, 16dvh, 148px) !important;
+  z-index: 19 !important;
+}
+@media (max-width: 374px) {
+  .game-pico-perch {
+    left: 2px !important;
+    width: 106px !important;
+    height: 122px !important;
+  }
+}
+.game-pico-branch-lip {
+  left: -6px !important;
+  right: -22px !important;
+  bottom: 8px !important;
+  width: calc(100% + 28px) !important;
+  height: 32px !important;
+  z-index: 2 !important;
+}
+.game-pico-feet-shadow {
+  bottom: 22px !important;
+  width: 64px !important;
+  height: 11px !important;
+  z-index: 3 !important;
+}
+.game-pico-btn {
+  min-height: 60px !important;
+  z-index: 4 !important;
+}
+.game-pico-btn .pico-sprite {
+  flex-shrink: 0 !important;
+  filter: drop-shadow(0 5px 9px rgba(6, 26, 54, 0.36)) !important;
+}
+
+/* 3. HOW TO PLAY — LARGE TEACHER IZA + ZERO DEAD VERTICAL GAPS */
+#modal-tutorial .tp-frame {
+  justify-content: flex-start !important;
+  gap: 10px !important;
+}
+#modal-tutorial .tp-iza-stage {
+  min-height: 176px !important;
+  max-height: 208px !important;
+  margin-top: 2px !important;
+  margin-bottom: -16px !important;
+}
+#modal-tutorial .tp-iza-stage::before {
+  width: 248px;
+  height: 186px;
+}
+#modal-tutorial .tut-card {
+  padding: 10px 14px !important;
+  flex-shrink: 0 !important;
+}
+#modal-tutorial .tut-tray {
+  max-width: 316px !important;
+  padding: 7px !important;
+  gap: 5px !important;
+  flex-shrink: 0 !important;
+}
+#modal-tutorial #tut-interactive-area {
+  flex: 1 1 auto !important;
+  justify-content: center !important;
+  padding: 4px 0 !important;
+}
+#modal-tutorial .tut-board {
+  max-width: 312px !important;
+  gap: 10px !important;
+  padding: 6px 10px !important;
+}
+#modal-tutorial .tut-tile-btn {
+  width: 74px !important;
+  height: 78px !important;
+}
+#modal-tutorial .tut-nav-row {
+  margin-top: auto !important;
+  padding-bottom: 4px !important;
+  flex-shrink: 0 !important;
+}
+
+/* 4. LEVEL COMPLETE & GAME OVER — HEROIC EMOTION STAGES */
+.tp-win-stage {
+  min-height: 256px !important;
+  max-height: 316px !important;
+  margin: -6px 0 -10px !important;
+}
+.tp-win-rays {
+  width: 310px !important;
+  height: 310px !important;
+  background: radial-gradient(circle,
+    rgba(255, 250, 205, 0.94) 0%,
+    rgba(125, 211, 252, 0.38) 46%,
+    transparent 72%) !important;
+}
+.tp-go-stage {
+  min-height: 254px !important;
+  max-height: 310px !important;
+}
+
+/* 5. ADVENTURE MAP — UNMISTAKABLE EXPLORER IZA BEACON */
+.tp-map-iza-actor {
+  transform: translate(-50%, -76%) !important;
+}
+.tp-map-iza-actor::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    rgba(255, 252, 224, 0.84) 0%,
+    rgba(125, 211, 252, 0.36) 48%,
+    transparent 74%);
+  z-index: -1;
+  pointer-events: none;
+}
+.tp-map-iza-img {
+  height: 106px !important;
+  max-width: 118px !important;
+  filter: drop-shadow(0 0 6px rgba(255, 252, 232, 0.82)) drop-shadow(0 6px 10px rgba(6, 20, 38, 0.56)) !important;
+}
+.tp-map-iza-shadow {
+  width: 60px !important;
+  height: 13px !important;
+  margin-top: -8px !important;
+}
+
+/* 6. ALL OTHER SECONDARY SCREENS (SETTINGS, MANAGE, BRAIN, RACE, DAILY, SHOP, STATS, CHEST) */
+.tp-iza-stage {
+  min-height: 142px !important;
+}
+#modal-brain .tp-iza-stage {
+  min-height: 132px !important;
+  margin-top: -10px !important;
+  margin-bottom: -14px !important;
+}
+#modal-brain #brain-iza {
+  transform: translateX(-44px) !important;
+}
+#modal-brain .tp-cloud-bubble {
+  top: 10px !important;
+  right: 6px !important;
+  max-width: 144px !important;
+}
+/* Settings: Heroic IZA + sleek panel hugging all 7 rows in ONE 390x844 screen with ZERO scroll! */
+#modal-settings .tp-frame {
+  justify-content: flex-start !important;
+}
+#modal-settings .tp-iza-stage {
+  min-height: 162px !important;
+  margin-bottom: -16px !important;
+}
+#modal-settings .tp-iza-stage::before {
+  width: 244px;
+  height: 178px;
+}
+#modal-settings .tp-cream-panel {
+  flex: 0 1 auto !important;
+  padding: 12px 12px 12px !important;
+}
+#modal-settings .tp-scroll-area {
+  gap: 7px !important;
+  padding: 1px 2px 2px !important;
+}
+#modal-settings .tp-set-row,
+#modal-settings .tp-set-row-btn {
+  min-height: 52px !important;
+  padding: 7px 13px !important;
+}
+#modal-manage-game .tp-frame {
+  justify-content: flex-start !important;
+}
+#modal-manage-game .tp-iza-stage {
+  min-height: 158px !important;
+  margin-bottom: -16px !important;
+}
+#modal-manage-game .tp-cream-panel {
+  flex: 0 1 auto !important;
+  padding: 13px 13px 14px !important;
+}
+.tp-chest-hero {
+  min-height: 222px !important;
+}
+
+/* Compact Short-Viewport Safety (e.g., 360x800 or Landscape Height < 760px) */
+@media (max-height: 810px) {
+  #home-screen .logo-img-wrap {
+    width: min(50%, 196px) !important;
+  }
+  #home-screen .home-pico-stage {
+    min-height: 186px !important;
+    max-height: 256px !important;
+  }
+  #home-screen .wood-plaque-btn {
+    width: min(90%, 326px) !important;
+  }
+  #btn-play.home-play-btn {
+    width: min(60%, 214px) !important;
+  }
+  #btn-brain-challenge.home-brain-btn {
+    width: min(64%, 220px) !important;
+  }
+  #modal-tutorial .tp-iza-stage {
+    min-height: 158px !important;
+    max-height: 184px !important;
+  }
+  #modal-settings .tp-iza-stage {
+    min-height: 136px !important;
+  }
+  #modal-settings .tp-set-row,
+  #modal-settings .tp-set-row-btn {
+    min-height: 48px !important;
+    padding: 5px 12px !important;
+  }
+}
+
+
+

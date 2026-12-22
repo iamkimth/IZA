@@ -1,0 +1,40 @@
+{
+  "name": "Cozy Tile Match — Tropical Paradise",
+  "short_name": "Cozy Tile",
+  "description": "Cozy Tropical Paradise tile-matching puzzle adventure starring IZA. Free, ad-free, offline-ready, created with love by KIM.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#094a7a",
+  "theme_color": "#0284c7",
+  "lang": "th",
+  "categories": ["games", "puzzle", "casual"],
+  "icons": [
+    {
+      "src": "./icons/icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
