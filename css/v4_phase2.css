@@ -5291,6 +5291,82 @@ body.reduce-motion .home-iza-aha {
   }
 }
 
+/* ============================================================================
+   FINAL MINOR ADJUSTMENTS (v4.5.0)
+   A. Home Screen: ONLY shift IZA TILE MATCH logo down ~11px & tighten gap to World pill
+      (ZERO change to IZA, profile plaque, buttons, credit line, or other screens!)
+   B. Gameplay Screen: Shift IZA + Difficulty + Progress + 7-slot Tray group down ~18–20px
+      for generous overhead jump/wing/lightbulb headroom across all 10 IZA animations
+   ============================================================================ */
+
+/* A. Home Screen — Logo Vertical Breathing Room Only (+11px down, Safe Area friendly) */
+#home-screen .home-logo-area {
+  gap: 2px !important;
+  padding-top: 0 !important;
+}
+#home-screen .logo-img-wrap {
+  margin-top: 11px !important;
+  margin-bottom: -2px !important;
+}
+#home-screen .home-theme-pill {
+  margin-top: 0 !important;
+}
+@media (max-height: 810px) {
+  #home-screen .logo-img-wrap {
+    margin-top: 10px !important;
+    margin-bottom: -2px !important;
+  }
+}
+
+/* B. Gameplay Screen — Shift Companion + Progress + 7-Slot Tray Group Down ~18–20px */
+#game-screen .game-dock-zone {
+  padding-top: clamp(18px, 2.4dvh, 22px) !important;
+  padding-bottom: 2px !important;
+  overflow: visible !important;
+}
+#game-screen .game-hud-companion-row {
+  min-height: clamp(92px, 11.2dvh, 108px) !important;
+  overflow: visible !important;
+}
+#game-screen .game-pico-perch {
+  left: 4px !important;
+  bottom: -4px !important;
+  height: clamp(104px, 13.0dvh, 124px) !important;
+  overflow: visible !important;
+}
+#game-screen .game-pico-btn {
+  overflow: visible !important;
+}
+#game-screen .game-companion-strip {
+  padding-bottom: 10px !important;
+}
+
+/* Compact Short-Viewport Adaptive Headroom (320x568 & <=640px height) */
+@media (max-width: 359px), (max-height: 640px) {
+  #game-screen .game-dock-zone {
+    padding-top: 12px !important;
+    padding-bottom: 2px !important;
+  }
+  #game-screen .game-hud-companion-row {
+    min-height: 74px !important;
+  }
+  #game-screen .game-pico-perch {
+    left: 2px !important;
+    height: 84px !important;
+  }
+}
+
+/* Larger Phones (414x896, 430x932+) — Proportional Peak-Jump Headroom */
+@media (min-width: 410px) and (min-height: 850px) {
+  #game-screen .game-dock-zone {
+    padding-top: 20px !important;
+  }
+  #game-screen .game-hud-companion-row {
+    min-height: clamp(98px, 11.4dvh, 112px) !important;
+  }
+}
+
+
 
 
 

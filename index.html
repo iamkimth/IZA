@@ -3247,10 +3247,9 @@
         const isShort = appH <= 640;
         const useAnim = shouldUseIzaAnim(resolved);
         const widthFactor = isShort ? 0.245 : 0.285;
-        const poseTrim = (resolved === 'sleeping') ? 0.88 : 1.0;
-        const baseW = Math.round((useAnim
+        const baseW = useAnim
           ? Math.min(isShort ? 88 : 118, Math.max(isShort ? 76 : 96, Math.round(appW * widthFactor)))
-          : Math.min(isShort ? 74 : 98, Math.max(isShort ? 62 : 78, Math.round(appW * (widthFactor - 0.04))))) * poseTrim);
+          : Math.min(isShort ? 74 : 98, Math.max(isShort ? 62 : 78, Math.round(appW * (widthFactor - 0.04))));
         const baseH = useAnim
           ? Math.round(baseW * (IZA_ANIM_CONFIG.h / IZA_ANIM_CONFIG.w))
           : Math.min(isShort ? 82 : 108, Math.max(isShort ? 68 : 84, Math.round(baseW * 1.12)));
