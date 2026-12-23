@@ -1,0 +1,49 @@
+# ============================================================================
+# IZA TILE MATCH — Cloudflare Pages HTTP Cache & Security Headers
+# (Harmlessly ignored on GitHub Pages; activates automatically on Cloudflare Pages)
+# ============================================================================
+
+# Always revalidate Service Worker, HTML shell & PWA Manifest for instant updates
+/sw.js
+  Cache-Control: no-cache, no-store, must-revalidate
+  Service-Worker-Allowed: /
+
+/
+  Cache-Control: no-cache, must-revalidate
+
+/index.html
+  Cache-Control: no-cache, must-revalidate
+
+/manifest.webmanifest
+  Cache-Control: public, max-age=3600
+
+# Code bundles (short edge TTL + fast revalidation)
+/css/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/js/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# Static Media Assets — Long-lived CDN & Browser Edge Caching (1 year)
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/backgrounds/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/mascot/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/audio/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/icons/*
+  Cache-Control: public, max-age=2592000
+
+# Security & Privacy defaults for all routes
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
