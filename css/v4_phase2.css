@@ -4493,5 +4493,436 @@ body.reduce-motion .home-iza-aha {
   }
 }
 
+/* ============================================================================
+   FINAL HOME SCREEN REDESIGN & IZA TILE MATCH REBRAND (v4.3.0)
+   - Top logo breathing room (safe area friendly for Android, iPhone & PWA)
+   - Heroic IZA preserved at FULL size (NEVER shrunk!)
+   - Carved Tropical Wooden Profile Plaque reduced by ~35% height (zero waste, crisp legibility)
+   - Unified Single 3-Mode Row (20% Adventure_Map.png | 60% Brain Challenge | 20% Level_Race.png)
+   - Dedicated Creator Credit band clearly above Bottom Navigation on all 10 Worlds
+   ============================================================================ */
+
+/* 1. Top Logo Breathing Room + Clean Spacing */
+#home-screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+#home-screen .home-help-btn {
+  top: calc(12px + var(--safe-top)) !important;
+}
+#home-screen .home-main-col {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  justify-content: space-between !important;
+  gap: clamp(3px, 0.7dvh, 7px) !important;
+  padding-top: calc(clamp(12px, 1.85dvh, 18px) + var(--safe-top)) !important;
+  padding-bottom: 2px !important;
+}
+#home-screen .home-logo-area {
+  gap: 5px !important;
+  padding-top: 2px !important;
+}
+#home-screen .logo-img-wrap {
+  width: min(56%, calc(var(--app-h, 100dvh) * 0.236), 218px) !important;
+}
+#home-screen .home-theme-pill {
+  padding: 3px 14px !important;
+  font-size: 0.84rem !important;
+  margin-top: 0 !important;
+}
+
+/* 2. Preserve FULL Heroic IZA Size (Never Shrink!) */
+#home-screen .home-pico-stage {
+  flex: 1 1 auto !important;
+  min-height: 204px !important;
+  max-height: min(296px, calc(var(--app-h, 100dvh) * 0.348)) !important;
+  margin-top: 0 !important;
+  margin-bottom: -8px !important;
+}
+#home-screen .home-pico-btn {
+  margin-bottom: 18px !important;
+}
+#home-screen .pico-feet-shadow {
+  width: 164px !important;
+  height: 20px !important;
+  bottom: 16px !important;
+}
+
+/* 3. Compact Carved Tropical Wooden Profile Plaque (~35% Shorter Height, Crisp Legibility!) */
+#home-screen .home-profile-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px !important;
+  margin: 0 !important;
+}
+#home-screen .wood-plaque-btn {
+  position: relative !important;
+  width: min(93%, 354px) !important;
+  aspect-ratio: auto !important;
+  height: clamp(78px, 10.2dvh, 90px) !important;
+  min-height: 76px !important;
+  margin: 4px 0 0 !important;
+  padding: 0 14px !important;
+  border-radius: 20px !important;
+  border: 2.5px solid #ffd599 !important;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      rgba(255, 224, 178, 0.08) 0px,
+      rgba(255, 224, 178, 0.08) 2px,
+      transparent 2px,
+      transparent 11px
+    ),
+    linear-gradient(180deg, #b86c2f 0%, #9b5420 42%, #7f3f14 78%, #67310d 100%) !important;
+  box-shadow:
+    inset 0 2px 1px rgba(255, 232, 188, 0.48),
+    inset 0 -4px 6px rgba(52, 22, 4, 0.56),
+    0 5px 0 #4d2207,
+    0 10px 18px rgba(6, 30, 62, 0.34) !important;
+  overflow: visible !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+#home-screen .wood-plaque-btn:active {
+  transform: scale(0.975) translateY(1px) !important;
+}
+#home-screen .wood-plaque-btn .wood-plaque-bg {
+  display: none !important;
+}
+#home-screen .plaque-corner-flora {
+  position: absolute;
+  bottom: -11px;
+  top: auto;
+  width: 34px;
+  height: 30px;
+  pointer-events: none;
+  z-index: 4;
+  filter: drop-shadow(0 2px 3px rgba(20, 12, 6, 0.42));
+}
+#home-screen .plaque-flora-l {
+  left: -6px;
+  transform: scaleY(-1);
+}
+#home-screen .plaque-flora-r {
+  right: -6px;
+  transform: scaleY(-1);
+}
+#home-screen .wood-plaque-content {
+  position: relative !important;
+  z-index: 2 !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 6px 2px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+}
+#home-screen .wood-plaque-content .plaque-left {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+}
+#home-screen .wood-plaque-content .avatar-circle {
+  width: clamp(40px, 5.2dvh, 46px) !important;
+  height: clamp(40px, 5.2dvh, 46px) !important;
+  flex-shrink: 0 !important;
+  border: 2.5px solid #fff7e6 !important;
+  box-shadow: 0 3px 6px rgba(32, 14, 4, 0.44) !important;
+}
+#home-screen .wood-plaque-content .plaque-meta {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+}
+#home-screen .wood-plaque-content .plaque-name-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  font-size: clamp(0.88rem, 2.25vw, 0.98rem) !important;
+  font-weight: 900 !important;
+  line-height: 1.15 !important;
+  color: #fffef9 !important;
+  text-shadow: 0 1.5px 2px rgba(40, 16, 4, 0.65) !important;
+}
+#home-screen #home-player-name {
+  max-width: 112px !important;
+  font-size: clamp(0.88rem, 2.25vw, 0.98rem) !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#home-screen .plaque-lv-badge {
+  padding: 2px 8px !important;
+  font-size: clamp(0.74rem, 1.9vw, 0.82rem) !important;
+  font-weight: 900 !important;
+  border-radius: 999px !important;
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
+}
+#home-screen .wood-plaque-content .plaque-sub-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  font-size: clamp(0.78rem, 2.0vw, 0.86rem) !important;
+  font-weight: 800 !important;
+  color: #fff2d6 !important;
+  text-shadow: 0 1px 2px rgba(40, 16, 4, 0.62) !important;
+  line-height: 1.1 !important;
+}
+#home-screen .wood-plaque-content .plaque-divider {
+  width: 1.5px !important;
+  height: 46px !important;
+  background: linear-gradient(180deg, transparent, rgba(255, 224, 178, 0.56), transparent) !important;
+  flex-shrink: 0 !important;
+}
+#home-screen .wood-plaque-content .plaque-right {
+  flex: 0 0 auto !important;
+  min-width: 68px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  font-size: clamp(0.82rem, 2.1vw, 0.92rem) !important;
+  font-weight: 900 !important;
+  color: #fffef9 !important;
+  text-shadow: 0 1.5px 2px rgba(40, 16, 4, 0.65) !important;
+}
+#home-screen .wood-plaque-content .currency-line {
+  display: flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  white-space: nowrap !important;
+}
+#home-screen .home-score-pill {
+  padding: 3px 14px !important;
+  font-size: clamp(0.82rem, 2.05vw, 0.92rem) !important;
+  margin: 0 !important;
+}
+
+/* 4. Primary Hero PLAY + Unified Single 3-Mode Row (20% / 60% / 20%) */
+#home-screen .home-actions-stack {
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: clamp(7px, 1.15dvh, 11px) !important;
+  margin: 2px 0 0 !important;
+}
+#btn-play.home-play-btn {
+  width: min(67%, calc(var(--app-h, 100dvh) * 0.282), 246px) !important;
+  aspect-ratio: 488 / 164 !important;
+  height: auto !important;
+  font-size: clamp(1.14rem, 3.0dvh, 1.38rem) !important;
+}
+#btn-play .spr.circle {
+  width: clamp(32px, 4.2dvh, 38px) !important;
+  height: clamp(32px, 4.2dvh, 38px) !important;
+}
+
+/* Unified 3-Mode Row: Left 20% (Adventure Map 1:1) | Center 60% (Brain Challenge) | Right 20% (Level Race 1:1) */
+#home-screen .home-mode-trio {
+  width: min(94%, 364px) !important;
+  display: grid !important;
+  grid-template-columns: 1fr 3fr 1fr !important;
+  align-items: center !important;
+  justify-items: center !important;
+  gap: 8px !important;
+  margin: 0 auto !important;
+}
+
+/* Left & Right Direct PNG Icon Buttons — Exact 1:1 Aspect Ratio, Zero Text, Tactile Press Bounce */
+#home-screen .home-mode-icon-btn {
+  position: relative;
+  width: min(100%, 66px);
+  aspect-ratio: 1 / 1;
+  min-width: 54px;
+  min-height: 54px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 5px 8px rgba(6, 36, 72, 0.34));
+  transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.14s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+#home-screen .home-mode-icon-btn:hover {
+  transform: translateY(-1.5px) scale(1.03);
+  filter: drop-shadow(0 7px 11px rgba(6, 36, 72, 0.42));
+}
+#home-screen .home-mode-icon-btn:active {
+  transform: scale(0.89) translateY(2px);
+  filter: drop-shadow(0 2px 4px rgba(6, 36, 72, 0.36));
+}
+#home-screen .home-mode-icon-btn:focus-visible {
+  outline: 3px solid #fef08a;
+  outline-offset: 3px;
+  border-radius: 16px;
+}
+#home-screen .home-mode-icon-btn img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Center 60% Brain Challenge Button — Balanced Height with Side 1:1 Buttons, Crisp Bilingual Copy */
+#home-screen .home-mode-trio #btn-brain-challenge.home-brain-btn {
+  width: 100% !important;
+  max-width: 214px !important;
+  aspect-ratio: 490 / 164 !important;
+  height: auto !important;
+  min-height: 62px !important;
+  margin: 0 !important;
+}
+#home-screen .home-mode-trio #btn-brain-challenge .asset-pill-inner {
+  gap: 7px !important;
+  padding: 0 11px !important;
+  white-space: normal !important;
+}
+#home-screen .home-mode-trio #btn-brain-challenge .asset-pill-inner > .spr {
+  width: 28px !important;
+  height: 28px !important;
+  flex-shrink: 0 !important;
+}
+#home-screen .home-mode-trio .brain-btn-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  line-height: 1.05;
+}
+#home-screen .home-mode-trio .brain-btn-title {
+  font-family: var(--font-ui);
+  font-size: clamp(0.84rem, 2.35vw, 0.96rem);
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow: 0 1.5px 2px rgba(48, 12, 86, 0.65);
+  white-space: nowrap;
+}
+#home-screen .home-mode-trio #btn-brain-challenge .daily-new-tag {
+  font-size: clamp(0.58rem, 1.55vw, 0.65rem) !important;
+  font-weight: 900 !important;
+  padding: 1.5px 7px !important;
+  line-height: 1.15 !important;
+  border-radius: 999px !important;
+  white-space: nowrap !important;
+}
+
+/* 5. Dedicated Creator Credit Band Above Bottom Navigation (100% Unobstructed on All 10 Worlds!) */
+#home-screen .home-credit-line {
+  position: relative !important;
+  z-index: 6 !important;
+  flex-shrink: 0 !important;
+  display: inline-flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  width: fit-content !important;
+  max-width: calc(100% - 16px) !important;
+  margin: 6px auto 6px !important;
+  padding: 4px 14px !important;
+  border-radius: 999px !important;
+  background: rgba(6, 30, 58, 0.40) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  box-shadow: 0 2px 8px rgba(4, 18, 40, 0.24) !important;
+  backdrop-filter: blur(3px) !important;
+  -webkit-backdrop-filter: blur(3px) !important;
+  color: #ffffff !important;
+  font-family: var(--font-ui) !important;
+  font-size: clamp(0.70rem, 1.9vw, 0.80rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+  text-align: center !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.78) !important;
+  white-space: nowrap !important;
+  letter-spacing: 0.01em !important;
+}
+#home-screen .home-credit-line .credit-seg {
+  display: inline !important;
+  white-space: nowrap !important;
+}
+#home-screen .home-credit-line .credit-hl {
+  color: #fde047 !important;
+  font-weight: 900 !important;
+}
+
+/* 6. Compact Short-Viewport Tuning (360x740 / 360x780 / PWA Standalone) — Zero Scroll, Zero Shrink on IZA! */
+@media (max-height: 810px) {
+  #home-screen .home-main-col {
+    padding-top: calc(10px + var(--safe-top)) !important;
+    gap: 3px !important;
+  }
+  #home-screen .logo-img-wrap {
+    width: min(52%, 198px) !important;
+  }
+  #home-screen .home-pico-stage {
+    min-height: 196px !important;
+    max-height: min(268px, calc(var(--app-h, 100dvh) * 0.34)) !important;
+    margin-bottom: -10px !important;
+  }
+  #home-screen .wood-plaque-btn {
+    height: 76px !important;
+    min-height: 74px !important;
+    padding: 0 12px !important;
+  }
+  #btn-play.home-play-btn {
+    width: min(64%, 226px) !important;
+  }
+  #home-screen .home-mode-icon-btn {
+    width: min(100%, 62px);
+  }
+  #home-screen .home-credit-line {
+    margin: 4px auto 5px !important;
+    padding: 3px 12px !important;
+    font-size: 0.71rem !important;
+  }
+}
+
+@media (max-width: 368px) {
+  #home-screen .home-mode-trio {
+    width: 95% !important;
+    gap: 6px !important;
+  }
+  #home-screen .home-mode-trio #btn-brain-challenge .asset-pill-inner {
+    gap: 5px !important;
+    padding: 0 8px !important;
+  }
+  #home-screen .home-mode-trio #btn-brain-challenge .asset-pill-inner > .spr {
+    width: 24px !important;
+    height: 24px !important;
+  }
+  #home-screen .home-mode-trio .brain-btn-title {
+    font-size: 0.80rem;
+  }
+  #home-screen .home-credit-line {
+    font-size: 0.68rem !important;
+    padding: 3px 10px !important;
+  }
+}
+
+
 
 

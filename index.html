@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Cozy Tile Match — Tropical Paradise</title>
-  <meta name="description" content="Cozy Tropical Paradise tile-matching puzzle adventure starring IZA. Free, ad-free, offline-ready, created with love by KIM." />
+  <title>IZA Tile Match</title>
+  <meta name="description" content="IZA Tile Match — Tropical Paradise tile-matching puzzle adventure starring IZA. Free, ad-free, offline-ready, created with love by KIM." />
   <meta name="theme-color" content="#0284c7" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Cozy Tile" />
+  <meta name="apple-mobile-web-app-title" content="IZA" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon-64.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
   <style>
     /* ============================================================
-       COZY TILE MATCH V4 — TROPICAL PARADISE (PHASE 2.1 REFINED)
-       Mobile Portrait First (9:16) | Real PNG Assets + Preserved V3 Engine
+       IZA TILE MATCH — TROPICAL PARADISE
+       Mobile Portrait First (9:16) | Real PNG Assets + Preserved Engine
        ============================================================ */
     :root {
       --safe-top: env(safe-area-inset-top, 0px);
@@ -1612,10 +1612,10 @@
 </head>
 <body>
   <!-- Official Game Cover Splash Screen (Shows ~2.5s once per session, tap to skip, zero extra text/frames) -->
-  <div id="splash-screen" role="button" tabindex="0" aria-label="Cozy Tile Match">
+  <div id="splash-screen" role="button" tabindex="0" aria-label="IZA Tile Match">
     <img class="splash-blur-bg" src="./assets/splash_cover.png" alt="" aria-hidden="true" />
     <div class="splash-cover-frame">
-      <img class="splash-cover-img" src="./assets/splash_cover.png" alt="Cozy Tile Match" />
+      <img class="splash-cover-img" src="./assets/splash_cover.png" alt="IZA Tile Match" />
     </div>
   </div>
 
@@ -1633,7 +1633,7 @@
       <div class="home-main-col">
         <!-- Real Game Logo + Theme Pill -->
         <header class="home-logo-area">
-          <div class="logo-img-wrap" id="home-logo-wrap" aria-label="Cozy Tile Match">
+          <div class="logo-img-wrap" id="home-logo-wrap" aria-label="IZA Tile Match">
             <div class="spr" id="home-logo-spr" data-spr="logo.logo" style="width:100%;aspect-ratio:1556/630;"></div>
           </div>
           <button class="home-theme-pill" id="btn-home-theme-map" type="button" title="Open Adventure Map" style="cursor:pointer;">
@@ -1701,10 +1701,34 @@
           </button>
         </div>
 
-        <!-- Wooden Hibiscus Profile Plaque + Score/Race Pill -->
+        <!-- Compact Carved Tropical Wooden Profile Plaque + Score/Race Pill -->
         <div class="home-profile-wrap">
           <button class="wood-plaque-btn" id="btn-open-profile" type="button" aria-label="Open Player Profile">
             <div class="wood-plaque-bg spr" data-spr="ui.plaque"></div>
+            <svg class="plaque-corner-flora plaque-flora-l" viewBox="0 0 46 42" aria-hidden="true">
+              <path d="M6,26 C2,14 14,4 28,10 C18,16 14,22 6,26 Z" fill="#4cc92a" stroke="#185c18" stroke-width="1.4"/>
+              <path d="M10,34 C1,29 2,17 14,17 C12,24 14,29 10,34 Z" fill="#7be33b" stroke="#185c18" stroke-width="1.3"/>
+              <g transform="translate(21,16)">
+                <circle cx="0" cy="-6" r="6.2" fill="#ff5a6e" stroke="#b91c3b" stroke-width="1"/>
+                <circle cx="5.8" cy="-1.5" r="6.2" fill="#f43f5e" stroke="#b91c3b" stroke-width="1"/>
+                <circle cx="3.6" cy="5.5" r="6.2" fill="#ff5a6e" stroke="#b91c3b" stroke-width="1"/>
+                <circle cx="-4" cy="5.2" r="6.2" fill="#f43f5e" stroke="#b91c3b" stroke-width="1"/>
+                <circle cx="-5.8" cy="-1.8" r="6.2" fill="#ff5a6e" stroke="#b91c3b" stroke-width="1"/>
+                <circle cx="0" cy="0" r="3.4" fill="#fde047"/>
+              </g>
+            </svg>
+            <svg class="plaque-corner-flora plaque-flora-r" viewBox="0 0 46 42" aria-hidden="true">
+              <path d="M40,26 C44,14 32,4 18,10 C28,16 32,22 40,26 Z" fill="#4cc92a" stroke="#185c18" stroke-width="1.4"/>
+              <path d="M36,34 C45,29 44,17 32,17 C34,24 32,29 36,34 Z" fill="#7be33b" stroke="#185c18" stroke-width="1.3"/>
+              <g transform="translate(25,16)">
+                <circle cx="0" cy="-6" r="6.2" fill="#ff5a6e" stroke="#b91c3b" stroke-width="1"/>
+                <circle cx="5.8" cy="-1.5" r="6.2" fill="#f43f5e" stroke="#b91c3b" stroke-width="1"/>
+                <circle cx="3.6" cy="5.5" r="6.2" fill="#ff5a6e" stroke="#b91c3b" stroke-width="1"/>
+                <circle cx="-4" cy="5.2" r="6.2" fill="#f43f5e" stroke="#b91c3b" stroke-width="1"/>
+                <circle cx="-5.8" cy="-1.8" r="6.2" fill="#ff5a6e" stroke="#b91c3b" stroke-width="1"/>
+                <circle cx="0" cy="0" r="3.4" fill="#fde047"/>
+              </g>
+            </svg>
             <div class="wood-plaque-content">
               <div class="plaque-left">
                 <div class="avatar-circle frame-default" id="home-avatar"></div>
@@ -1746,7 +1770,7 @@
           </div>
         </div>
 
-        <!-- Primary Action Buttons (Real 08_ui.png Pills + 02_buttons.png Icons) -->
+        <!-- Primary Action Buttons: Hero PLAY + Unified 20% / 60% / 20% 3-Mode Row -->
         <div class="home-actions-stack">
           <button class="asset-pill-btn home-play-btn" id="btn-play" type="button">
             <span class="asset-pill-bg spr" data-spr="ui.green"></span>
@@ -1760,29 +1784,24 @@
             </span>
           </button>
 
-          <button class="asset-pill-btn home-brain-btn" id="btn-brain-challenge" type="button">
-            <span class="asset-pill-bg spr" data-spr="ui.purple"></span>
-            <span class="asset-pill-inner">
-              <span class="spr circle" data-spr="buttons.brain" style="width:33px;height:33px;"></span>
-              <span data-i18n="brain_challenge">Brain Challenge</span>
-              <span class="daily-new-tag" id="daily-brain-pill">DAILY NEW!</span>
-            </span>
-          </button>
+          <div class="home-mode-trio" role="group" aria-label="Game Modes">
+            <button class="home-mode-icon-btn" id="btn-level-select" type="button" data-i18n-aria="adventure_map_label" aria-label="Adventure Map" title="Adventure Map">
+              <img src="./assets/buttons/Adventure_Map.png" alt="" draggable="false" />
+            </button>
 
-          <div class="home-two-col">
-            <button class="asset-pill-btn home-sub-pill" id="btn-level-select" type="button">
-              <span class="asset-pill-bg spr" data-spr="ui.cyan"></span>
+            <button class="asset-pill-btn home-brain-btn" id="btn-brain-challenge" type="button">
+              <span class="asset-pill-bg spr" data-spr="ui.purple"></span>
               <span class="asset-pill-inner">
-                <span class="spr circle" data-spr="buttons.map" style="width:33px;height:33px;"></span>
-                <span data-i18n-html="adventure_map">Adventure<br/>Map</span>
+                <span class="spr circle" data-spr="buttons.brain" style="width:30px;height:30px;"></span>
+                <span class="brain-btn-copy">
+                  <span class="brain-btn-title" data-i18n="brain_challenge">Brain Challenge</span>
+                  <span class="daily-new-tag" id="daily-brain-pill">DAILY NEW!</span>
+                </span>
               </span>
             </button>
-            <button class="asset-pill-btn home-sub-pill" id="btn-open-race" type="button">
-              <span class="asset-pill-bg spr" data-spr="ui.orange"></span>
-              <span class="asset-pill-inner">
-                <span class="spr circle" data-spr="buttons.race" style="width:33px;height:33px;"></span>
-                <span data-i18n-html="level_race">Level<br/>Race</span>
-              </span>
+
+            <button class="home-mode-icon-btn" id="btn-open-race" type="button" data-i18n-aria="level_race_label" aria-label="Level Race" title="Level Race">
+              <img src="./assets/buttons/Level_Race.png" alt="" draggable="false" />
             </button>
           </div>
         </div>
@@ -8781,7 +8800,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `cozy-tile-match-v4-save-lv${state.currentLevel}.json`;
+        a.download = `iza-tile-match-save-lv${state.currentLevel}.json`;
         document.body.appendChild(a);
         a.click();
         a.remove();

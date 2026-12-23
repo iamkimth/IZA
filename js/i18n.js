@@ -1,5 +1,5 @@
 /* ============================================================
-   COZY TILE MATCH V4 — GLOBAL MASCOT & MULTILINGUAL DICTIONARY (PHASE 2.1)
+   IZA TILE MATCH — GLOBAL MASCOT & MULTILINGUAL DICTIONARY
    MASCOT_NAME = "IZA" | Languages: TH (ไทย) & EN (English)
    100% Consistent Bilingual Coverage Across All 15 Screens, Popups & Toasts
    ============================================================ */
@@ -20,6 +20,8 @@
       modes_7: '7 ระดับ',
       adventure_map: 'แผนที่<br/>ผจญภัย',
       level_race: 'แข่งขัน<br/>ผ่านด่าน',
+      adventure_map_label: 'แผนที่ผจญภัย',
+      level_race_label: 'แข่งขันผ่านด่าน',
       ranking: 'อันดับโลก',
       rewards: 'รางวัล',
       shop: 'ร้านค้า',
@@ -349,6 +351,8 @@
       modes_7: '7 MODES',
       adventure_map: 'Adventure<br/>Map',
       level_race: 'Level<br/>Race',
+      adventure_map_label: 'Adventure Map',
+      level_race_label: 'Level Race',
       ranking: 'Ranking',
       rewards: 'Rewards',
       shop: 'Shop',
@@ -706,6 +710,14 @@
         const k = el.getAttribute('data-i18n-html');
         const txt = this.t(k);
         if (typeof txt === 'string') el.innerHTML = txt;
+      });
+      document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+        const k = el.getAttribute('data-i18n-aria');
+        const txt = this.t(k);
+        if (typeof txt === 'string') {
+          el.setAttribute('aria-label', txt);
+          el.setAttribute('title', txt);
+        }
       });
     }
   };

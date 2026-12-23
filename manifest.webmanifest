@@ -1,7 +1,7 @@
 {
-  "name": "Cozy Tile Match — Tropical Paradise",
-  "short_name": "Cozy Tile",
-  "description": "Cozy Tropical Paradise tile-matching puzzle adventure starring IZA. Free, ad-free, offline-ready, created with love by KIM.",
+  "name": "IZA Tile Match",
+  "short_name": "IZA",
+  "description": "IZA Tile Match — Tropical Paradise tile-matching puzzle adventure starring IZA. Free, ad-free, offline-ready, created with love by KIM.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

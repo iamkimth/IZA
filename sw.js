@@ -1,10 +1,10 @@
 /* ============================================================================
-   COZY TILE MATCH V4 — OFFLINE-FIRST PWA SERVICE WORKER
+   IZA TILE MATCH — OFFLINE-FIRST PWA SERVICE WORKER
    - Versioned cache (safe automatic updates; NEVER touches localStorage Save Data!)
    - Ignores ?r=<seq> query on Animated WebP replays so all 10 IZA poses animate 100% offline
    - Zero external requests, zero analytics, zero ads
    ============================================================================ */
-const CACHE_VERSION = 'cozy-tile-match-v4.2.0';
+const CACHE_VERSION = 'iza-tile-match-v4.3.0';
 const SHELL_CACHE = CACHE_VERSION + '-shell';
 const MEDIA_CACHE = CACHE_VERSION + '-media';
 
@@ -31,6 +31,8 @@ const CORE_SHELL_ASSETS = [
   "./assets/07_logo.png",
   "./assets/08_ui.png",
   "./assets/splash_cover.png",
+  "./assets/buttons/Adventure_Map.png",
+  "./assets/buttons/Level_Race.png",
   "./backgrounds/BG_01_Paradise_Beach.png",
   "./mascot/iza/01_welcome.png",
   "./mascot/iza/anim/01_welcome.webp"
