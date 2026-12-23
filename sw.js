@@ -4,7 +4,7 @@
    - Ignores ?r=<seq> query on Animated WebP replays so all 10 IZA poses animate 100% offline
    - Zero external requests, zero analytics, zero ads
    ============================================================================ */
-const CACHE_VERSION = 'iza-tile-match-v4.3.0';
+const CACHE_VERSION = 'iza-tile-match-v4.4.0';
 const SHELL_CACHE = CACHE_VERSION + '-shell';
 const MEDIA_CACHE = CACHE_VERSION + '-media';
 

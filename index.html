@@ -1872,25 +1872,6 @@
             <span class="spr circle" data-spr="buttons.settings" style="width:42px;height:42px;"></span>
           </button>
         </div>
-
-        <!-- High-Contrast Progress Bar + Mode Badge + PICO Speech -->
-        <div class="game-companion-strip">
-          <div class="progress-col">
-            <div class="progress-wrap">
-              <span class="diff-badge diff-easy" id="game-diff-badge">Easy</span>
-              <span class="no-booster-tag" id="game-nobooster-tag" style="display:none;" data-i18n="no_booster_tag">NO BOOSTER</span>
-              <span class="streak-pill" id="game-streak-pill" style="display:none;">
-                <span class="spr" data-spr="rewards.streak" style="width:13px;height:15px;"></span>
-                <span id="game-streak-val">0</span>
-              </span>
-              <div class="mini-speech-bubble" id="game-pico-speech">Great Job!</div>
-              <span class="progress-text" id="progress-text" style="margin-left:auto;">0%</span>
-            </div>
-            <div class="progress-track">
-              <div class="progress-fill" id="progress-fill"></div>
-            </div>
-          </div>
-        </div>
       </div>
 
       <!-- Memory Challenge Timer Bar (Active Only in Memory Mode) -->
@@ -1899,44 +1880,48 @@
         <button class="memory-peek-btn" id="btn-memory-peek" type="button" data-i18n="memory_peek">Peek (8s)</button>
       </div>
 
-      <!-- Wooden Tile Tray + IZA Perched on Natural Left Branch Lip (>=12px from screen edge, Never Clips, Never Blocks Slots!) -->
+      <!-- Unified Gameplay Companion-Progress Row (30% IZA Perched on Top Tray Rim | 70% Difficulty + Progress Bar) + Full-Width 97% Carved Wooden Tile Tray -->
       <div class="game-dock-zone">
-        <div class="game-pico-perch" id="game-pico-perch">
-          <svg class="game-pico-branch-lip" viewBox="0 0 98 28" aria-hidden="true">
-            <defs>
-              <linearGradient id="gpBark" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#b47138"/>
-                <stop offset="48%" stop-color="#844a1d"/>
-                <stop offset="100%" stop-color="#51280b"/>
-              </linearGradient>
-            </defs>
-            <!-- Main curved branch extending cleanly out from tray left edge -->
-            <path d="M4,19 C24,10 60,9 96,13 L96,24 C60,21 24,23 6,26 C2,26 1,21 4,19 Z" fill="url(#gpBark)" stroke="#3e1e09" stroke-width="1.8"/>
-            <path d="M8,16 C28,11 60,10 92,13" fill="none" stroke="#dfa265" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
-            <path d="M16,21 C40,18 68,18 90,20" fill="none" stroke="#452108" stroke-width="1.5" stroke-linecap="round" opacity="0.45"/>
-            <!-- Soft green moss cushion where IZA perches/sleeps -->
-            <path d="M18,14 C30,8 52,8 66,12 C52,15 32,16 18,14 Z" fill="#6cc930"/>
-            <!-- Small bright tropical leaves at branch tip -->
-            <path d="M2,18 C10,9 22,9 29,15 C18,18 9,19 2,18 Z" fill="#86e53d" stroke="#1e6f1e" stroke-width="1"/>
-            <path d="M12,24 C19,21 28,22 33,27 C24,28 17,27 12,24 Z" fill="#52b826" stroke="#195c19" stroke-width="0.9"/>
-          </svg>
-          <div class="game-pico-feet-shadow" id="game-pico-feet-shadow" aria-hidden="true"></div>
-          <div id="feedback-iza-slot" aria-live="polite" aria-atomic="true"></div>
-          <button class="game-pico-btn" id="btn-game-pico" type="button" title="IZA Buddy" aria-label="IZA Buddy">
-            <div class="pico-sprite pico-bob" id="game-pico"></div>
-          </button>
+        <div class="game-hud-companion-row">
+          <div class="game-pico-perch" id="game-pico-perch">
+            <div class="game-pico-feet-shadow" id="game-pico-feet-shadow" aria-hidden="true"></div>
+            <div id="feedback-iza-slot" aria-live="polite" aria-atomic="true"></div>
+            <button class="game-pico-btn" id="btn-game-pico" type="button" title="IZA Buddy" aria-label="IZA Buddy">
+              <div class="pico-sprite pico-bob" id="game-pico"></div>
+            </button>
+          </div>
+
+          <div class="game-companion-strip">
+            <div class="progress-col">
+              <div class="progress-wrap">
+                <span class="diff-badge diff-easy" id="game-diff-badge">Easy</span>
+                <span class="no-booster-tag" id="game-nobooster-tag" style="display:none;" data-i18n="no_booster_tag">NO BOOSTER</span>
+                <span class="streak-pill" id="game-streak-pill" style="display:none;">
+                  <span class="spr" data-spr="rewards.streak" style="width:13px;height:15px;"></span>
+                  <span id="game-streak-val">0</span>
+                </span>
+                <div class="mini-speech-bubble" id="game-pico-speech">Great Job!</div>
+                <span class="progress-text" id="progress-text" style="margin-left:auto;">0%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="progress-fill"></div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="dock-outer use-tray7-art" id="dock-outer">
-          <div class="dock-tray7-art spr" id="dock-tray7-art" data-spr="ui.tray7"></div>
-          <!-- Lush tropical leaf crown for 5-slot and 6-slot carved wooden trays -->
-          <svg class="dock-leaf-decor" viewBox="0 0 340 96" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M14,16 C28,0 56,0 74,14 C54,18 32,20 14,16 Z" fill="#5cc928" stroke="#1a5e18" stroke-width="1.5"/>
-            <path d="M52,14 C72,1 98,2 112,15 C92,18 70,19 52,14 Z" fill="#85e03a" stroke="#1f6e1c" stroke-width="1.4"/>
-            <path d="M138,14 C156,1 184,1 202,14 C184,19 156,19 138,14 Z" fill="#68d42d" stroke="#1a5e18" stroke-width="1.5"/>
-            <path d="M228,15 C244,2 270,1 288,14 C270,19 246,18 228,15 Z" fill="#85e03a" stroke="#1f6e1c" stroke-width="1.4"/>
-            <path d="M266,14 C284,0 312,0 326,16 C308,20 286,18 266,14 Z" fill="#5cc928" stroke="#1a5e18" stroke-width="1.5"/>
-            <path d="M6,82 C16,74 30,76 38,88 C24,92 12,90 6,82 Z" fill="#6ad12d" stroke="#195c17" stroke-width="1.3"/>
-            <path d="M334,82 C324,74 310,76 302,88 C316,92 328,90 334,82 Z" fill="#6ad12d" stroke="#195c17" stroke-width="1.3"/>
+
+        <div class="dock-outer" id="dock-outer">
+          <div class="dock-tray7-art spr" id="dock-tray7-art" data-spr="ui.tray7" style="display:none;"></div>
+          <!-- Sleek tropical moss cushion under IZA (top-left) + lush decorative leaves on tray corners -->
+          <svg class="dock-leaf-decor" viewBox="0 0 380 86" preserveAspectRatio="none" aria-hidden="true">
+            <!-- Soft green moss pad on top-left rim where IZA perches -->
+            <path d="M22,7 C40,0 74,0 98,7 C78,12 42,12 22,7 Z" fill="#6bd42e" stroke="#1d661b" stroke-width="1.2"/>
+            <path d="M12,9 C22,2 34,2 42,8 C31,11 20,11 12,9 Z" fill="#8ae844" stroke="#1f6e1c" stroke-width="1"/>
+            <!-- Sleek tropical leaf sprigs along top-right & bottom corners (zero slot overlap!) -->
+            <path d="M276,8 C294,0 318,0 334,9 C316,12 294,12 276,8 Z" fill="#63d12b" stroke="#1a5e18" stroke-width="1.2"/>
+            <path d="M316,8 C334,0 356,0 368,10 C352,13 332,12 316,8 Z" fill="#8ae844" stroke="#1f6e1c" stroke-width="1.2"/>
+            <path d="M4,74 C14,68 28,70 36,81 C22,84 10,82 4,74 Z" fill="#6ad12d" stroke="#195c17" stroke-width="1.2"/>
+            <path d="M376,74 C366,68 352,70 344,81 C358,84 370,82 376,74 Z" fill="#6ad12d" stroke="#195c17" stroke-width="1.2"/>
           </svg>
           <div class="dock-slots" id="dock-slots"></div>
         </div>
@@ -3251,18 +3236,24 @@
         const btn = document.getElementById('btn-game-pico');
         const perch = document.getElementById('game-pico-perch');
         const shadow = document.getElementById('game-pico-feet-shadow');
-        const appW = document.getElementById('app')?.clientWidth || window.innerWidth || 390;
+        const appEl = document.getElementById('app');
+        const appW = appEl?.clientWidth || window.innerWidth || 390;
+        const appH = appEl?.clientHeight || window.innerHeight || 844;
 
-        // IZA FIRST Gameplay Perch: Generous ~30% width stage with union-bbox pose scaling
-        // Sitting/sleeping poses expand proportionally without clipping left edge or overlapping tray slots!
-        const perchW = perch ? (perch.clientWidth || 118) : 118;
+        // Top-Left Tray-Rim Perch (30% width beside 70% right Progress Bar):
+        // Keeps IZA large, vivid & grounded squarely on the top carved wooden rim of the full-width tray
+        // without clipping head/wings/tail/bulb or covering progress bar / tray slots across 320x568..430x932+
+        const perchW = perch ? (perch.clientWidth || Math.round(appW * 0.29)) : Math.round(appW * 0.29);
+        const isShort = appH <= 640;
         const useAnim = shouldUseIzaAnim(resolved);
-        const baseW = useAnim
-          ? Math.min(132, Math.max(106, Math.round(appW * 0.305)))
-          : Math.min(112, Math.max(90, Math.round(appW * 0.255)));
+        const widthFactor = isShort ? 0.245 : 0.285;
+        const poseTrim = (resolved === 'sleeping') ? 0.88 : 1.0;
+        const baseW = Math.round((useAnim
+          ? Math.min(isShort ? 88 : 118, Math.max(isShort ? 76 : 96, Math.round(appW * widthFactor)))
+          : Math.min(isShort ? 74 : 98, Math.max(isShort ? 62 : 78, Math.round(appW * (widthFactor - 0.04))))) * poseTrim);
         const baseH = useAnim
           ? Math.round(baseW * (IZA_ANIM_CONFIG.h / IZA_ANIM_CONFIG.w))
-          : Math.min(120, Math.max(96, Math.round(baseW * 1.15)));
+          : Math.min(isShort ? 82 : 108, Math.max(isShort ? 68 : 84, Math.round(baseW * 1.12)));
 
         if (el) {
           applyPicoPoseToEl(el, resolved, baseH, baseW, {
@@ -3273,11 +3264,11 @@
           });
           const curW = parseFloat(el.style.width) || baseW;
           if (useAnim) {
-            // Keep wings & hint bulb well inside left viewport margin and clear of tray slot 1
-            const nudge = (resolved === 'hint') ? -2 : (resolved === 'cozy_thinking' || resolved === 'sleeping') ? 2 : 3;
+            // Keep wings & hint bulb well inside left viewport margin and clear of the right Progress Bar
+            const nudge = (resolved === 'hint') ? -4 : (resolved === 'cozy_thinking' || resolved === 'sleeping') ? -2 : 0;
             el.style.marginLeft = `${nudge}px`;
           } else {
-            const rawShift = Math.round((0.5 - p.footCx) * curW * 0.38);
+            const rawShift = Math.round((0.5 - p.footCx) * curW * 0.34);
             const availHalf = Math.max(0, Math.floor((perchW - curW) / 2));
             const clampedShift = Math.max(-availHalf, Math.min(availHalf, rawShift));
             el.style.marginLeft = `${clampedShift}px`;
@@ -3287,11 +3278,12 @@
           const curH = el ? (parseFloat(el.style.height) || baseH) : baseH;
           const footRatio = (animEntry && animEntry.footRatio) || IZA_ANIM_CONFIG.footBottomRatio;
           const footDrop = useAnim ? Math.round(curH * footRatio) : 0;
-          btn.style.setProperty('bottom', `${22 - footDrop}px`, 'important');
+          // Anchor feet directly onto the top wooden rim of #dock-outer (bottom: 2px = rim surface)
+          btn.style.setProperty('bottom', `${2 - footDrop}px`, 'important');
         }
         if (shadow) {
-          const curW = el ? (parseFloat(el.style.width) || 96) : 96;
-          shadow.style.width = `${Math.round(Math.min(76, Math.max(50, curW * 0.54)))}px`;
+          const curW = el ? (parseFloat(el.style.width) || 92) : 92;
+          shadow.style.width = `${Math.round(Math.min(72, Math.max(46, curW * 0.52)))}px`;
           shadow.style.opacity = '0.92';
         }
       }
@@ -6212,10 +6204,9 @@
 
       function renderDock(bounceIdx = -1) {
         const cap = state.trayCapacity || 7;
-        const useTray7 = (cap === 7);
-        els.dockOuter.classList.toggle('use-tray7-art', useTray7);
+        els.dockOuter.classList.remove('use-tray7-art');
         const tray7Art = document.getElementById('dock-tray7-art');
-        if (tray7Art) tray7Art.style.display = useTray7 ? 'block' : 'none';
+        if (tray7Art) tray7Art.style.display = 'none';
 
         els.dockSlots.className = `dock-slots cap-${cap}`;
         els.dockSlots.innerHTML = '';
