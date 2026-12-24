@@ -12,7 +12,7 @@
    - Ignores ?r=<seq> query on Animated WebP replays so all 10 IZA poses animate 100% offline
    - Preserves localStorage Save Data (cozy_tile_match_save_v3) 100% untouched
    ============================================================================ */
-const SHELL_VERSION = 'v4.6.0';
+const SHELL_VERSION = 'v4.6.1';
 const MEDIA_VERSION = 'v1';
 const SHELL_CACHE = 'iza-shell-' + SHELL_VERSION;
 const MEDIA_CACHE = 'iza-media-' + MEDIA_VERSION;
@@ -22,6 +22,7 @@ const SHELL_ASSETS = [
   './index.html',
   './css/v4_phase2.css',
   './js/i18n.js',
+  './js/analytics.js',
   './manifest.webmanifest',
   './assets/atlas.json'
 ];

@@ -2818,6 +2818,19 @@
             </div>
             <span class="tp-set-chevron" aria-hidden="true" style="background:rgba(124,45,18,0.14);color:#9a3412;">↻</span>
           </button>
+
+          <!-- Anonymous Usage Analytics Consent Toggle (GA4 opt-in / withdraw anytime) -->
+          <div class="manage-card" id="manage-analytics-card">
+            <div class="manage-analytics-row">
+              <div class="manage-analytics-text">
+                <div class="manage-card-title" style="font-size:0.95rem;">
+                  <span data-i18n="analytics_title">Usage Analytics (Anonymous)</span>
+                </div>
+                <div class="manage-analytics-sub" data-i18n="analytics_sub">Anonymous gameplay stats to improve the game. No personal data. Turn off anytime.</div>
+              </div>
+              <button class="toggle-switch" id="toggle-analytics-consent" type="button" aria-label="Usage Analytics" aria-pressed="false"></button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -2889,7 +2902,18 @@
     </div>
   </div>
 
+  <!-- Non-blocking Bilingual GA4 Consent Banner (shown only on first visit until Accept/Decline) -->
+  <div class="ga-consent-banner" id="ga-consent-banner" role="dialog" aria-live="polite" aria-hidden="true" aria-labelledby="ga-consent-title">
+    <div class="ga-consent-title" id="ga-consent-title" data-i18n="ga_banner_title">Help Improve IZA</div>
+    <div class="ga-consent-desc" data-i18n="ga_banner_desc">Allow anonymous gameplay statistics to help improve the game (no personal data • change anytime in Settings → Manage Game).</div>
+    <div class="ga-consent-actions">
+      <button class="ga-consent-btn decline" id="btn-ga-decline" type="button" data-i18n="ga_decline">Decline</button>
+      <button class="ga-consent-btn accept" id="btn-ga-accept" type="button" data-i18n="ga_accept">Accept</button>
+    </div>
+  </div>
+
   <script src="./js/i18n.js"></script>
+  <script src="./js/analytics.js"></script>
   <script>
     (function () {
       'use strict';
@@ -7090,6 +7114,23 @@
           SoundFX.gameOver();
           if (typeof VoiceFX !== 'undefined') VoiceFX.playForMood('tryagain', { priority: 5 });
           recordBrainAttemptIfNeeded(false);
+          if (window.IZAAnalytics) {
+            const loseSec = Math.max(1, Math.round((Date.now() - (state.levelStartTime || Date.now())) / 1000));
+            const advDiff = (state.gameMode === 'adventure' && typeof getDifficultyInfo === 'function')
+              ? (getDifficultyInfo(state.currentLevel).cls || 'diff-normal').replace(/^diff-/, '')
+              : (state.brainDiffKey || 'master');
+            window.IZAAnalytics.trackLevelEnd({
+              levelNumber: state.gameMode === 'adventure' ? state.currentLevel : 1,
+              worldNumber: state.gameMode === 'adventure' ? (Math.floor((Math.max(1, state.currentLevel) - 1) / 50) + 1) : 1,
+              gameMode: state.gameMode,
+              difficulty: advDiff,
+              success: false,
+              outcome: 'lose',
+              stars: 0,
+              durationSec: loseSec,
+              autoFinished: false
+            });
+          }
           Pico.pauseGameplayTimers();
           FeedbackFX.clear();
           const T = (k, v) => (window.I18N ? window.I18N.t(k, v) : k);
@@ -7197,6 +7238,7 @@
         if (state.levelCompletedCommitted) return;
         state.levelCompletedCommitted = true;
 
+        const wasAutoFinish = !!state.autoFinishActive;
         stopMemoryTimer();
         SmartAutoFinish.cancel();
         const T = (k, v) => (window.I18N ? window.I18N.t(k, v) : k);
@@ -7210,6 +7252,23 @@
         // Preserve original star threshold formula using gameplayScore
         const baseTarget = state.totalTiles * 10;
         const stars = gameplayScore >= baseTarget * 1.4 ? 3 : (gameplayScore >= baseTarget * 1.05 ? 2 : 1);
+
+        if (window.IZAAnalytics) {
+          const advDiff = (state.gameMode === 'adventure' && typeof getDifficultyInfo === 'function')
+            ? (getDifficultyInfo(state.currentLevel).cls || 'diff-normal').replace(/^diff-/, '')
+            : (state.brainDiffKey || 'master');
+          window.IZAAnalytics.trackLevelEnd({
+            levelNumber: state.gameMode === 'adventure' ? state.currentLevel : 1,
+            worldNumber: state.gameMode === 'adventure' ? (Math.floor((Math.max(1, state.currentLevel) - 1) / 50) + 1) : 1,
+            gameMode: state.gameMode,
+            difficulty: advDiff,
+            success: true,
+            outcome: 'win',
+            stars,
+            durationSec: elapsedSec,
+            autoFinished: wasAutoFinish
+          });
+        }
 
         const hudScoreBeforeBonus = state.gameMode === 'adventure' ? state.totalScore : gameplayScore;
         state.levelScore = finalLevelScore;
@@ -7596,6 +7655,20 @@
         state.levelCompletedCommitted = false;
         state.lastWinSummary = null;
         state.levelStartTime = Date.now();
+        if (window.IZAAnalytics) {
+          const advDiff = (state.gameMode === 'adventure' && typeof getDifficultyInfo === 'function')
+            ? (getDifficultyInfo(state.currentLevel).cls || 'diff-normal').replace(/^diff-/, '')
+            : (state.brainDiffKey || 'master');
+          window.IZAAnalytics.trackLevelStart({
+            levelNumber: state.gameMode === 'adventure' ? state.currentLevel : 1,
+            worldNumber: state.gameMode === 'adventure' ? (Math.floor((Math.max(1, state.currentLevel) - 1) / 50) + 1) : 1,
+            gameMode: state.gameMode,
+            difficulty: advDiff,
+            tileSet: typeof state.activeTileSet === 'string' ? state.activeTileSet : 'tropical',
+            isRetry: true,
+            entrySource: fromLoss ? 'retry_after_loss' : 'restart'
+          });
+        }
         closeModal('modal-win');
         closeModal('modal-gameover');
         FeedbackFX.resetLevel();
@@ -7684,6 +7757,20 @@
         state.levelCompletedCommitted = false;
         state.lastWinSummary = null;
         state.levelStartTime = Date.now();
+        if (window.IZAAnalytics) {
+          const advDiff = (typeof getDifficultyInfo === 'function')
+            ? (getDifficultyInfo(levelNum).cls || 'diff-normal').replace(/^diff-/, '')
+            : 'normal';
+          window.IZAAnalytics.trackLevelStart({
+            levelNumber: levelNum,
+            worldNumber: nextWorldIdx + 1,
+            gameMode: 'adventure',
+            difficulty: advDiff,
+            tileSet: typeof state.activeTileSet === 'string' ? state.activeTileSet : 'tropical',
+            isRetry: false,
+            entrySource: (opts && opts.entrySource) || 'adventure'
+          });
+        }
         FeedbackFX.resetLevel();
         Pico.wasInDanger = false;
         Pico.blockedTapTimes = [];
@@ -7767,6 +7854,17 @@
         state.levelCompletedCommitted = false;
         state.lastWinSummary = null;
         state.levelStartTime = Date.now();
+        if (window.IZAAnalytics) {
+          window.IZAAnalytics.trackLevelStart({
+            levelNumber: 1,
+            worldNumber: 1,
+            gameMode: state.gameMode,
+            difficulty: effectiveKey,
+            tileSet: typeof state.activeTileSet === 'string' ? state.activeTileSet : 'tropical',
+            isRetry: false,
+            entrySource: isDaily ? 'daily_brain' : 'brain_challenge'
+          });
+        }
         FeedbackFX.resetLevel();
         Pico.wasInDanger = false;
         Pico.blockedTapTimes = [];
@@ -9061,9 +9159,23 @@
             restoreAdventureFromSnapshot(state.savedAdventureGame);
             applyTheme(state.currentLevel);
             showScreen('game-screen');
+            if (window.IZAAnalytics) {
+              const advDiff = (typeof getDifficultyInfo === 'function')
+                ? (getDifficultyInfo(state.currentLevel).cls || 'diff-normal').replace(/^diff-/, '')
+                : 'normal';
+              window.IZAAnalytics.trackLevelStart({
+                levelNumber: state.currentLevel,
+                worldNumber: Math.floor((Math.max(1, state.currentLevel) - 1) / 50) + 1,
+                gameMode: 'adventure',
+                difficulty: advDiff,
+                tileSet: typeof state.activeTileSet === 'string' ? state.activeTileSet : 'tropical',
+                isRetry: false,
+                entrySource: 'home_resume'
+              });
+            }
             requestAnimationFrame(() => { renderBoard(false); renderDock(); updateHUD(); });
           } else {
-            startAdventureLevel(state.currentLevel);
+            startAdventureLevel(state.currentLevel, { entrySource: 'home_play' });
           }
         });
 
@@ -9199,6 +9311,7 @@
           SoundFX.button();
           closeModal('modal-settings');
           Pico.renderStatic('manage-iza', 'cozy_thinking', 138);
+          if (window.IZAAnalytics) window.IZAAnalytics.syncUI();
           openModal('modal-manage-game');
         });
         const closeManageBtn = document.getElementById('btn-close-manage-game');
@@ -9243,6 +9356,7 @@
             SoundFX.button();
             state.settingsV3.lang = btn.dataset.setLang;
             applyV3Settings();
+            if (window.IZAAnalytics) window.IZAAnalytics.syncUI();
             updateHUD();
             saveProgress();
           });
