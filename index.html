@@ -5352,6 +5352,7 @@
           boostersUsed: 0,
           noBoosterWins: 0,
           maxTrayUsed: 0,
+          adventureSynced: false,
           byDiff,
           dailyHistory: {} // 'YYYY-MM-DD': { played, wins, totalTimeSec, noBoosterWins }
         };
@@ -5712,6 +5713,15 @@
         SafeStore.set(STORAGE_KEY_V3, payload);
       }
 
+      function getStatsDiffKeyForAdventure(levelNum) {
+        const cls = (typeof getDifficultyInfo === 'function' ? getDifficultyInfo(levelNum).cls : 'diff-normal') || 'diff-normal';
+        if (cls === 'diff-easy') return 'easy';
+        if (cls === 'diff-hard') return 'hard';
+        if (cls === 'diff-veryhard') return 'expert';
+        if (cls === 'diff-superhard') return 'master';
+        return 'normal';
+      }
+
       function mergeBrainStats(savedStats) {
         const base = createDefaultBrainStats();
         if (!savedStats || typeof savedStats !== 'object') return base;
@@ -5722,6 +5732,7 @@
         base.boostersUsed = savedStats.boostersUsed || 0;
         base.noBoosterWins = savedStats.noBoosterWins || 0;
         base.maxTrayUsed = savedStats.maxTrayUsed || 0;
+        base.adventureSynced = !!savedStats.adventureSynced;
         if (savedStats.byDiff) {
           for (const k of Object.keys(base.byDiff)) {
             if (savedStats.byDiff[k]) base.byDiff[k] = { ...base.byDiff[k], ...savedStats.byDiff[k] };
@@ -5733,10 +5744,61 @@
         return base;
       }
 
+      // One-time safe backfill for players who already cleared Adventure levels before v4.6.2
+      function backfillStatsFromAdventureProgress() {
+        const bs = state.brainStats;
+        if (!bs || bs.adventureSynced) return;
+        const clearedSet = new Set();
+        Object.keys(state.clearedLevels || {}).forEach(k => {
+          const n = Number(k);
+          if (Number.isInteger(n) && n >= 1) clearedSet.add(n);
+        });
+        Object.keys(state.levelStars || {}).forEach(k => {
+          const n = Number(k);
+          if (Number.isInteger(n) && n >= 1) clearedSet.add(n);
+        });
+        const maxPrior = Math.max(0, (state.highestLevel || 1) - 1);
+        for (let lv = 1; lv <= maxPrior; lv++) clearedSet.add(lv);
+
+        const clearedList = Array.from(clearedSet).sort((a, b) => a - b);
+        if (clearedList.length > 0) {
+          const times = Array.isArray(state.recentClearTimes)
+            ? state.recentClearTimes.filter(t => typeof t === 'number' && Number.isFinite(t) && t > 0)
+            : [];
+          const avgSec = times.length > 0
+            ? Math.round(times.reduce((a, b) => a + b, 0) / times.length)
+            : 45;
+          const minSec = times.length > 0 ? Math.round(Math.min(...times)) : avgSec;
+
+          clearedList.forEach(lv => {
+            const key = getStatsDiffKeyForAdventure(lv);
+            const ds = bs.byDiff[key] || (bs.byDiff[key] = { played: 0, wins: 0, totalTimeSec: 0, bestTimeSec: null, noBoosterWins: 0, boostersUsed: 0 });
+            bs.played += 1;
+            bs.wins += 1;
+            ds.played += 1;
+            ds.wins += 1;
+            bs.totalTimeSec += avgSec;
+            ds.totalTimeSec += avgSec;
+            if (ds.bestTimeSec === null || minSec < ds.bestTimeSec) ds.bestTimeSec = minSec;
+          });
+          if (bs.bestTimeSec === null || minSec < bs.bestTimeSec) bs.bestTimeSec = minSec;
+          if (!bs.maxTrayUsed || bs.maxTrayUsed < 3) bs.maxTrayUsed = 3;
+
+          const today = getTodayStr();
+          const dayRec = bs.dailyHistory[today] || (bs.dailyHistory[today] = { played: 0, wins: 0, totalTimeSec: 0, noBoosterWins: 0 });
+          const recentCnt = Math.min(clearedList.length, Math.max(1, times.length || Math.min(clearedList.length, 5)));
+          dayRec.played += recentCnt;
+          dayRec.wins += recentCnt;
+          dayRec.totalTimeSec += recentCnt * avgSec;
+        }
+        bs.adventureSynced = true;
+      }
+
       function loadSavedData() {
         try {
           let saved = SafeStore.get(STORAGE_KEY_V3) || SafeStore.get(STORAGE_KEY_V2) || SafeStore.get(STORAGE_KEY);
           if (!saved) {
+            state.brainStats.adventureSynced = true;
             ensureCompetitorsAndRace();
             applyCosmeticClasses();
             applyV3Settings();
@@ -5782,6 +5844,9 @@
           if (saved.settingsV3) state.settingsV3 = { ...state.settingsV3, ...saved.settingsV3 };
           if (saved.dailyBrain) state.dailyBrain = { ...state.dailyBrain, ...saved.dailyBrain };
           state.brainStats = mergeBrainStats(saved.brainStats);
+          const needsBackfillSave = !state.brainStats.adventureSynced;
+          backfillStatsFromAdventureProgress();
+          if (needsBackfillSave) saveProgress();
 
           ensureCompetitorsAndRace();
           tickSimulatedRace(true);
@@ -5825,6 +5890,7 @@
         state.runRecorded = false;
         state.levelCompletedCommitted = false;
         state.lastWinSummary = null;
+        state.levelStartTime = Date.now();
       }
 
 
@@ -7194,14 +7260,16 @@
       }
 
       /* ============================================================
-         9C. BRAIN TRAINING STATISTICS RECORDING
+         9C. GAMEPLAY & BRAIN TRAINING STATISTICS RECORDING (ALL MODES)
          ============================================================ */
       function recordBrainAttemptIfNeeded(didWin) {
-        if (state.gameMode === 'adventure' || state.runRecorded) return;
+        if (state.runRecorded) return;
         state.runRecorded = true;
 
-        const key = state.gameMode === 'daily_brain' ? 'daily' : state.brainDiffKey;
-        const elapsedSec = Math.max(5, Math.round((Date.now() - (state.levelStartTime || Date.now())) / 1000));
+        const key = state.gameMode === 'adventure'
+          ? getStatsDiffKeyForAdventure(state.currentLevel || 1)
+          : (state.gameMode === 'daily_brain' ? 'daily' : (state.brainDiffKey || 'normal'));
+        const elapsedSec = Math.max(5, Math.min(3600, Math.round((Date.now() - (state.levelStartTime || Date.now())) / 1000)));
         const bs = state.brainStats;
         const ds = bs.byDiff[key] || (bs.byDiff[key] = { played: 0, wins: 0, totalTimeSec: 0, bestTimeSec: null, noBoosterWins: 0, boostersUsed: 0 });
         const today = getTodayStr();
@@ -7212,7 +7280,8 @@
         dayRec.played += 1;
         bs.boostersUsed += state.boostersUsedInRun;
         ds.boostersUsed += state.boostersUsedInRun;
-        if (state.maxTrayInRun > bs.maxTrayUsed) bs.maxTrayUsed = state.maxTrayInRun;
+        const peakTray = Math.max(state.maxTrayInRun || 0, (state.dock && state.dock.length) || 0);
+        if (peakTray > bs.maxTrayUsed) bs.maxTrayUsed = peakTray;
 
         if (didWin) {
           bs.wins += 1;
@@ -7230,6 +7299,7 @@
             dayRec.noBoosterWins += 1;
           }
         }
+        bs.adventureSynced = true;
         saveProgress();
       }
 
@@ -7374,6 +7444,7 @@
         }
 
         // ---- PRESERVED V2 ADVENTURE MODE COMPLETION ----
+        recordBrainAttemptIfNeeded(true);
         state.recentClearTimes.push(Math.max(15, Math.min(360, elapsedSec)));
         if (state.recentClearTimes.length > 10) state.recentClearTimes.shift();
 
